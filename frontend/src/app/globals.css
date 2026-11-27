@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+:root {
+  --sidebar: #211c19;
+  --sidebar-secondary: #302720;
+  --antique-gold: #b58a49;
+  --premium-gold: #d7ae6a;
+  --hover-gold: #9e753b;
+  --page-bg: #faf8f5;
+  --card: #ffffff;
+  --warm-secondary: #f4eee6;
+  --heading: #211c19;
+  --body: #45413d;
+  --muted: #80796f;
+  --border: #e8e0d5;
+  --ring: #b58a49;
+}
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-secondary: var(--sidebar-secondary);
+  --color-antique-gold: var(--antique-gold);
+  --color-premium-gold: var(--premium-gold);
+  --color-hover-gold: var(--hover-gold);
+  --color-page-bg: var(--page-bg);
+  --color-card: var(--card);
+  --color-warm-secondary: var(--warm-secondary);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-source-sans);
+  --font-serif: var(--font-libre-baskerville);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--body);
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--border);
+}
