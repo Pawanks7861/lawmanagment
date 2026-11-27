@@ -1,0 +1,20 @@
+# Alternative to Supervisor for queue workers (systemd)
+# Copy to /etc/systemd/system/advocate-queue@.service and enable instances:
+#   systemctl enable --now advocate-queue@1 advocate-queue@2
+
+[Unit]
+Description=Advocate Suite queue worker %i
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/advocate-suite/backend
+ExecStart=/usr/bin/php artisan queue:work database --sleep=3 --tries=3 --timeout=120 --max-time=3600
+Restart=always
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

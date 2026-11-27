@@ -1,6 +1,8 @@
 # Deployment Guide — Advocate Suite
 
-Phase 7 templates and runbook: `docs/PRODUCTION_ARCHITECTURE.md`, `docs/PRODUCTION_DEPLOYMENT_RUNBOOK.md`, `deploy/`.
+Phase 7 templates and runbook: `docs/PRODUCTION_ARCHITECTURE.md`, `docs/PRODUCTION_DEPLOYMENT_RUNBOOK.md`, `deploy/`.  
+Phase 7C staging prerequisites and host verification procedure: `docs/PHASE_7C_STAGING_CHECKLIST.md`.  
+Laravel 12 evaluation branch: `phase-7c/laravel-12-upgrade` (do not deploy/merge without approval).
 
 Production env samples: `backend/.env.production.example`, `frontend/.env.production.example`.  
 Staging: `backend/.env.staging.example`, `frontend/.env.staging.example`.

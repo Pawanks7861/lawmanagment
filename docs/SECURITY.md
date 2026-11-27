@@ -99,10 +99,11 @@
 - AI mock provider rejected in production unless `AI_ALLOW_MOCK_IN_PRODUCTION=true`.
 - `production:check-config`, `backup:*`, `mail:test` Artisan commands.
 - Symfony http-kernel/mailer/routing patched to **7.4.24** (2026-11-27).
-- **Phase 7B:** `App\Rules\SafeEmail` + `MailSecurityServiceProvider` mitigate **CVE-2026-48019** / GHSA-5vg9-5847-vvmq (CRLF in default email rule). This is an **application mitigation**, not a Laravel 11 vendor patch. Remaining Laravel GHSAs require **Laravel 12.71+** (approval-gated).
+- **Phase 7B:** `App\Rules\SafeEmail` + `MailSecurityServiceProvider` mitigate **CVE-2026-48019** / GHSA-5vg9-5847-vvmq (CRLF in default email rule). Retained as defense-in-depth after Laravel 12 evaluation.
 - **Phase 7B:** npm `overrides` pin `postcss@8.5.33` under Next 15.5.29 — `npm audit` **0** vulnerabilities (no Next 16 force upgrade).
+- **Phase 7C:** Isolated branch `phase-7c/laravel-12-upgrade` upgrades to Laravel **12.74.0** — `composer audit` **clean**. Not merged to `main` without approval. `main` remains Laravel 11.57.1 with residual advisories + app mitigations.
 - Ops health (`/api/v1/ops/health`) returns operational metrics only — no matter/client/financial payloads.
-- See `docs/PHASE_7B_DEPENDENCY_SECURITY.md`, `docs/PHASE_7_READINESS_AUDIT.md`, `docs/PRODUCTION_SECURITY_CHECKLIST.md`.
+- See `docs/PHASE_7C_SECURITY_ASSESSMENT.md`, `docs/PHASE_7B_DEPENDENCY_SECURITY.md`, `docs/PHASE_7_READINESS_AUDIT.md`, `docs/PRODUCTION_SECURITY_CHECKLIST.md`.
 
 ## Explicit non-claims
 

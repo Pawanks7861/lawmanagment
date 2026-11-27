@@ -1,25 +1,40 @@
-# GO / NO-GO Assessment — Phase 7B
+# GO / NO-GO Assessment — Phase 7C
 
 **Date:** 2026-11-27  
 **Decision:** **CONDITIONAL — Staging Only**
 
-Detailed matrix: `docs/PHASE_7B_GO_NO_GO.md`.
+## Release matrix (mandatory)
 
-## What changed since Phase 7
+| Requirement | Status | Evidence |
+|-------------|--------|----------|
+| No unmitigated critical/exploitable framework advisories | **PASS** on eval branch (`composer audit` clean on L12.74); **PASS with mitigations** on L11 main | `PHASE_7C_SECURITY_ASSESSMENT.md` |
+| Laravel upgrade evaluated | **PASS** (isolated branch) | `phase-7c/laravel-12-upgrade` |
+| Laravel upgrade merged / approved for default line | **BLOCKED** — awaiting explicit approval | Do not treat branch success as production readiness |
+| HTTPS on staging | **BLOCKED** | No host |
+| Secure authentication cookies on staging | **BLOCKED** | |
+| Chamber isolation | **PASS** | Tests |
+| Private documents / quarantine | **PASS** | Tests |
+| Financial integrity | **PASS** | Tests + 7B restore |
+| Isolated restore | **PASS** | Phase 7B local |
+| Queue / scheduler on host | **BLOCKED** | Templates only |
+| Notifications | **PASS** (in-app alternative); SMTP **BLOCKED** | |
+| Critical E2E | **PASS** local; staging **BLOCKED** | |
+| Monitoring | **PARTIAL** | Ops health; host alerts blocked |
+| Rollback / recovery docs | **PASS** | Deploy docs + restore drill |
 
-| Area | Phase 7 | Phase 7B |
-|------|---------|----------|
-| PostCSS / npm audit | Residual high via Next nested 8.4.31 | **Fixed** — override to 8.5.33; **0 vulnerabilities** |
-| Laravel CRLF (CVE-2026-48019) | Documented residual | **App mitigation** (SafeEmail + MessageSending guard) + tests |
-| Isolated restore | Pending | **PASS** on isolated DB `advocate_suite_restore_7b` |
-| Encrypted backup | Partial (openssl PATH) | **PASS** with openssl resolution |
-| HTTPS / staging workers / SMTP | Blocked | Still **BLOCKED** (no authorized host/credentials) |
-| Laravel tests | 110 / 489 | **118 / 497** |
+## Optional (not blockers)
 
-## Rationale
+Live court · paid AI · case-law corpus · XLSX · external malware scanner
 
-Core product + local disaster-recovery proof and dependency remediations support **staging**. Full **GO — Controlled Pilot** still needs verified HTTPS, secure cookies, and queue workers on an authorized host. SMTP may remain deferred under an explicit in-app-notification operating mode.
+## Decision
 
-## Accepted pilot limitations (when promoted to GO)
+- **GO — Controlled Pilot:** Not yet — staging host verification incomplete; L12 merge not approved.  
+- **CONDITIONAL — Staging Only:** **Current** — software + L12 evaluation + restore/mitigations support staging once host exists.  
+- **NO-GO:** Not applicable (no isolation/secret failures observed).
 
-AI off · live court off · SMTP optional (in-app notifications) · malware HTTP scanner optional · no DPDP certification · PWA static-only · no XLSX · Laravel 12 upgrade planned for vendor advisories
+## Path to GO
+
+1. Explicit approval to merge `phase-7c/laravel-12-upgrade` (recommended for vendor-clean advisories) **or** remain on L11 with documented residual risk.  
+2. Complete `PHASE_7C_STAGING_CHECKLIST.md` on authorized host.  
+3. Confirm in-app-only mail **or** SMTP inbox proof.  
+4. Staging E2E over HTTPS.
