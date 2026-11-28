@@ -29,7 +29,13 @@ Open **http://localhost:3000/login**
 |-------|----------|
 | `admin@advocatesuite.local` | `Password@123` |
 
+## Live on cPanel (same full UI)
+
+See **[docs/CPANEL_OPTION_B.md](docs/CPANEL_OPTION_B.md)**  
+→ API: `priya.buildify360.com` · UI: `app.priya.buildify360.com/login`
+
 ## Docs
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Deployment](docs/DEPLOYMENT.md)
+- [cPanel Option B](docs/CPANEL_OPTION_B.md)

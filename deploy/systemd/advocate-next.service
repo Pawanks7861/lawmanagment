@@ -1,5 +1,19 @@
-# OBSOLETE — Next.js frontend removed in the Inertia monolith migration.
-# Keep this file only as a historical note. Do not enable on new hosts.
+# Optional VPS systemd unit for the Next UI (not required on cPanel Node selector).
+# On cPanel use Setup Node.js App + frontend/server.js instead.
 #
-# Use Nginx/Apache document root → /var/www/advocate-suite/public
-# and Vite production assets in public/build (npm run build).
+# [Unit]
+# Description=Advocate Suite Next.js UI
+# After=network.target
+#
+# [Service]
+# Type=simple
+# User=www-data
+# WorkingDirectory=/var/www/advocate-suite/frontend
+# Environment=NODE_ENV=production
+# Environment=NEXT_PUBLIC_API_URL=https://priya.buildify360.com
+# Environment=PORT=3000
+# ExecStart=/usr/bin/node server.js
+# Restart=on-failure
+#
+# [Install]
+# WantedBy=multi-user.target

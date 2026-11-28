@@ -6,14 +6,20 @@ Production env samples: `.env.production.example`.
 
 Pre-deploy: `php artisan production:check-config --strict`
 
+## 0. Live full UI on cPanel (Option B)
+
+Same developed Next UI on a subdomain + Laravel API on the apex:
+
+→ **[CPANEL_OPTION_B.md](CPANEL_OPTION_B.md)**  
+→ Login: `https://app.priya.buildify360.com/login`
+
 ## 1. Local development
 
 See root `README.md`. Summary:
 
 - PHP 8.2+ (prefer 8.3), Composer, MySQL 8, Node 20+
-- `php artisan migrate --seed`
-- `npm install && npm run build` (or `npm run dev`)
-- `php artisan serve` (single origin Inertia UI — no `:3000` frontend)
+- Laravel API: `php artisan serve --port=8010`
+- Full UI: `cd frontend && npm run dev` → `http://localhost:3000/login`
 - Queue (optional): `php artisan queue:work`
 - Scheduler (optional): `php artisan schedule:work`
 
