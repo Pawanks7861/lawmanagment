@@ -56,6 +56,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Frontend SPA URL (Next.js full product UI)
+    |--------------------------------------------------------------------------
+    |
+    | When this differs from APP_URL, browsers are steered to the SPA for the
+    | full Advocate Suite experience. The Inertia UI remains a lightweight
+    | same-origin fallback under Laravel.
+    |
+    */
+
+    'frontend_url' => env('FRONTEND_URL', env('APP_URL', 'http://localhost')),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
     |

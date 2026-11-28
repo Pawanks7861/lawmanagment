@@ -8,12 +8,14 @@ Pre-deploy: `php artisan production:check-config --strict`
 
 ## 1. Local development
 
-See root `README.md`. Summary:
+See root `README.md`. Summary for the **full product**:
 
 - PHP 8.2+ (prefer 8.3), Composer, MySQL 8, Node 20+
 - `php artisan migrate --seed`
-- `npm install && npm run build` (or `npm run dev`)
-- `php artisan serve` on `:8000`
+- Laravel API: `php artisan serve` on `:8000`
+- Full UI: `cd frontend && npm install && npm run dev` on `:3000`
+- Open **http://localhost:3000/login** (not only `:8000`)
+- Set `FRONTEND_URL=http://localhost:3000` and include `:3000` in `SANCTUM_STATEFUL_DOMAINS`
 - Queue (optional): `php artisan queue:work`
 - Scheduler (optional): `php artisan schedule:work`
 
@@ -25,6 +27,8 @@ APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://priya.buildify360.com
 APP_TIMEZONE=Asia/Kolkata
+# Same-origin shell only (Inertia): set FRONTEND_URL = APP_URL
+# Full SPA on another host/subdomain: point FRONTEND_URL at the Next origin
 FRONTEND_URL=https://priya.buildify360.com
 
 DB_CONNECTION=mysql
@@ -44,7 +48,7 @@ FILESYSTEM_DISK=local
 SEED_DEMO=false
 ```
 
-For a single-host Inertia app, leave `SESSION_DOMAIN` empty (host-only cookies) or set it to your apex if you use subdomains for the API only.
+For a single-host Inertia shell, leave `SESSION_DOMAIN` empty and set `FRONTEND_URL` equal to `APP_URL`. For the full Next SPA, host `frontend/` separately and list that origin in `SANCTUM_STATEFUL_DOMAINS` + CORS `FRONTEND_URL`.
 
 ## 3. cPanel / shared hosting
 

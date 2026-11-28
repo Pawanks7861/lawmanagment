@@ -26,6 +26,8 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'app' => [
                 'name' => config('app.name', 'Advocate Suite'),
+                'frontend_url' => rtrim((string) config('app.frontend_url'), '/'),
+                'url' => rtrim((string) config('app.url'), '/'),
             ],
             'auth' => [
                 'user' => $user ? [

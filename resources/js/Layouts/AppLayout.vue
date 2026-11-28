@@ -6,6 +6,11 @@ const page = usePage();
 const user = computed(() => page.props.auth?.user);
 const chamber = computed(() => page.props.current_chamber);
 const roles = computed(() => page.props.auth?.roles ?? []);
+const frontendUrl = computed(() => page.props.app?.frontend_url ?? '');
+const appUrl = computed(() => page.props.app?.url ?? '');
+const spaPrimary = computed(
+    () => frontendUrl.value && frontendUrl.value !== appUrl.value,
+);
 
 const logoutForm = useForm({});
 
@@ -48,6 +53,13 @@ const isActive = (name) => route().current(name);
                     </span>
                 </div>
                 <div class="flex items-center gap-3 text-sm">
+                    <a
+                        v-if="spaPrimary"
+                        :href="`${frontendUrl}/login`"
+                        class="rounded-md bg-antique-gold px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
+                    >
+                        Open full app
+                    </a>
                     <span class="text-muted">{{ user?.name }}</span>
                     <button
                         type="button"

@@ -11,6 +11,14 @@ use App\Http\Controllers\TasksController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    $frontend = rtrim((string) config('app.frontend_url'), '/');
+    $appUrl = rtrim((string) config('app.url'), '/');
+
+    // Primary product UI is the Next.js SPA when FRONTEND_URL is set apart from APP_URL.
+    if ($frontend !== '' && $frontend !== $appUrl) {
+        return redirect()->away($frontend);
+    }
+
     return auth()->check()
         ? redirect()->route('dashboard')
         : redirect()->route('login');
