@@ -2,48 +2,34 @@
 
 Premium Legal Practice Management System for Indian advocates, chambers, and law firms.
 
-**Practice • Manage • Grow**
+## Important
 
-## Stack (tiwanaerp-style)
+Your **developed product UI is in `frontend/`**. We do not throw that away.
 
-| Layer | Technology |
-|-------|------------|
-| App | Laravel 12 + **Inertia.js + Vue 3 + Vite** (single origin) |
-| Auth | Laravel session (web) |
-| API | Optional `/api/v1` for integrations |
-| Data | MySQL 8+, Spatie Permission |
+- **Use the full app:** http://localhost:3000/login  
+- **API:** http://localhost:8010  
+- Inertia under Laravel is the **migration target** (tiwanaerp-style single host), done by **porting screens**, not by deleting them.
 
-There is **no `frontend/` Next.js app** and no UI on a second port.
-
-## Local development (WAMP)
+## Local run (full product)
 
 ```powershell
-$env:PATH = "C:\wamp64\bin\php\php8.3.6;C:\wamp64\bin\mysql\mysql8.3.0\bin;C:\composer;C:\Program Files\nodejs;" + $env:PATH
+# Terminal 1 — API
+C:\wamp64\bin\php\php8.3.6\php.exe artisan serve --host=127.0.0.1 --port=8010
 
-copy .env.example .env
-php artisan key:generate
-php artisan migrate:fresh --seed
+# Terminal 2 — developed UI
+cd frontend
 npm install
-npm run build            # or: npm run dev
-php artisan serve --port=8010
+copy .env.example .env.local   # NEXT_PUBLIC_API_URL=http://localhost:8010
+npm run dev
 ```
 
-Open **http://127.0.0.1:8010/login** (use a free port if 8000 is taken).
+Open **http://localhost:3000/login**
 
-| Email | Password | Role |
-|-------|----------|------|
-| `admin@advocatesuite.local` | `Password@123` | Super Admin + chamber owner |
+| Email | Password |
+|-------|----------|
+| `admin@advocatesuite.local` | `Password@123` |
 
-## Production / cPanel
-
-1. Document root → `public/`
-2. `composer install --no-dev`
-3. `npm ci && npm run build`
-4. `php artisan migrate --force`
-5. `php artisan db:seed --class=ProductionSeeder --force`
-6. Set `APP_ENV=production`, `APP_DEBUG=false`, `FRONTEND_URL` equal to `APP_URL`
-
-## Documentation
+## Docs
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Deployment](docs/DEPLOYMENT.md)

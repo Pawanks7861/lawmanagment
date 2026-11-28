@@ -19,6 +19,14 @@ use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    $frontend = rtrim((string) config('app.frontend_url'), '/');
+    $appUrl = rtrim((string) config('app.url'), '/');
+
+    // Developed product UI lives in frontend/ (Next). Keep it until screens are ported to Inertia.
+    if ($frontend !== '' && $frontend !== $appUrl) {
+        return redirect()->away($frontend.'/login');
+    }
+
     return auth()->check()
         ? redirect()->route('dashboard')
         : redirect()->route('login');
