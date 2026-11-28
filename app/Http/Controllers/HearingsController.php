@@ -29,6 +29,23 @@ class HearingsController extends Controller
         ]);
     }
 
+    public function diary(Request $request): Response
+    {
+        $this->authorize('viewAny', Hearing::class);
+
+        $chamberId = (int) app('current_chamber_id');
+        $day = $request->date('date') ?? now();
+
+        return Inertia::render('Hearings/Diary', [
+            'date' => $day->toDateString(),
+            'hearings' => Hearing::forChamber($chamberId)
+                ->with(['matter:id,title,matter_number'])
+                ->whereDate('scheduled_at', $day->toDateString())
+                ->orderBy('scheduled_at')
+                ->get(['id', 'matter_id', 'scheduled_at', 'hearing_type', 'status', 'courtroom', 'bench']),
+        ]);
+    }
+
     public function create(): Response
     {
         $this->authorize('create', Hearing::class);

@@ -45,8 +45,8 @@ const formatWhen = (iso) => {
                     Welcome{{ userName ? `, ${userName}` : '' }}
                 </h1>
                 <p class="mt-1 text-sm text-muted">
-                    Super Admin chamber overview. Use the sidebar to manage clients, matters,
-                    hearings, tasks, documents, and invoices.
+                    Chamber overview. Use the sidebar for matters, hearings, diary, fees, team,
+                    reports, and settings.
                 </p>
             </div>
 

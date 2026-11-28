@@ -50,7 +50,24 @@ class SuperAdminCrudTest extends TestCase
         $this->seed(ProductionSeeder::class);
         $admin = User::query()->where('email', 'admin@advocatesuite.local')->firstOrFail();
 
-        foreach (['/clients', '/matters', '/hearings', '/tasks', '/documents', '/fees/invoices'] as $path) {
+        foreach ([
+            '/clients',
+            '/matters',
+            '/court-cases',
+            '/hearings',
+            '/hearings/diary',
+            '/cause-lists',
+            '/deadlines',
+            '/tasks',
+            '/documents',
+            '/fees/invoices',
+            '/fees/payments',
+            '/team',
+            '/reports',
+            '/settings',
+            '/settings/courts',
+            '/settings/roles',
+        ] as $path) {
             $this->actingAs($admin)->get($path)->assertOk();
         }
     }

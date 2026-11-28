@@ -2,56 +2,48 @@
 
 ## Overview
 
-Advocate Suite is a multi-tenant Legal Practice Management System. **Laravel** owns business logic, validation, authorization, persistence, workflows, and audit logging.
+Advocate Suite follows the **tiwanaerp-style monolith**:
 
-The **primary browser UI** is the **Next.js SPA** in `frontend/` (Sanctum stateful cookies → `/api/v1`). A lightweight **Inertia + Vue** shell on the Laravel origin remains available for same-origin admin / shared-host fallbacks.
+**Laravel owns everything on one origin.** The browser UI is **Inertia.js + Vue 3 + Vite**, served from the same Laravel app. There is **no separate Next.js frontend** and **no second UI port**.
 
 ```
-Browser  →  Next.js (:3000)  ──Sanctum cookies──►  Laravel /api/v1
-                ▲
-                └── FRONTEND_URL redirect from Laravel /
-
-Optional: Browser → Laravel Inertia (/login, /dashboard, …)
+Browser  →  Laravel (session auth + Inertia pages)
+                │
+                ├── routes/web.php
+                ├── resources/js/Pages/*.vue
+                └── /api/v1  (optional integrations / future clients)
+                │
+                ▼
+             MySQL
 ```
 
 ## Principles
 
-1. Laravel owns business rules; the UI never connects to MySQL.
-2. Full product screens live in `frontend/` (chamber, portal, platform admin).
-3. API version prefix: `/api/v1/`.
-4. Controllers stay thin; Services/Actions hold transactions.
-5. Chamber (organization) isolation on every tenant-owned query.
-6. Matter-level authorization in addition to Spatie roles/permissions.
-7. Platform Super Admin (`is_platform_admin` / `platform_super_admin`) bypasses Gate checks.
+1. Laravel owns business rules; Vue never talks to MySQL.
+2. Primary UI is Inertia (same pattern as tiwanaerp).
+3. API `/api/v1` remains for integrations; the product UI does not depend on a separate SPA host.
+4. Controllers stay thin; Services hold transactions.
+5. Chamber isolation on tenant-owned queries.
+6. Platform Super Admin bypasses Gate checks (`Gate::before`).
 
 ## Authentication
 
-### Full UI (Next.js)
-
-1. `GET {API}/sanctum/csrf-cookie`
-2. `POST /api/v1/auth/login` with `X-XSRF-TOKEN`
-3. `GET /api/v1/auth/me` → chamber / platform / portal home
-
-### Lightweight UI (Inertia)
-
 1. `GET /login` → Inertia `Auth/Login`
-2. `POST /login` → session → `/dashboard`
-
-## Multi-tenancy
-
-- Each chamber is an isolated tenant (`chamber_id` on tenant tables).
-- `EnsureChamberAccess` sets `current_chamber_id` from the authenticated user.
-- Platform admins may pass `X-Chamber-Id` on API requests.
+2. `POST /login` → session regenerate
+3. `GET /dashboard` (middleware `auth`, `user.active`, `chamber`)
 
 ## Front-end structure
 
 ```
-frontend/src/app/     Next.js App Router (chamber, portal, platform, auth)
-resources/js/Pages/   Inertia pages (Auth, Dashboard, core CRUD shell)
+resources/js/
+  Pages/          Inertia pages (Dashboard, Clients, Matters, …)
+  Layouts/        AppLayout, GuestLayout
+  Components/     Shared UI
+  app.js          createInertiaApp + Ziggy
 ```
 
-## Deployment shape
+Build: `npm run build` → `public/build` (document root remains `public/`).
 
-- **API:** Laravel `public/` document root.
-- **Full UI:** Node host for `frontend/` (`next start` or equivalent), with CORS + Sanctum stateful domains aligned to that origin.
-- **Shell-only host:** Inertia build via root `npm run build` when `FRONTEND_URL` equals `APP_URL`.
+## Deployment
+
+Single document root: `public/`. Point cPanel / Nginx at `public/`. No Node process is required at runtime after assets are built.
