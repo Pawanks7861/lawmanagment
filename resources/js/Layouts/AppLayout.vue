@@ -5,12 +5,25 @@ import { computed } from 'vue';
 const page = usePage();
 const user = computed(() => page.props.auth?.user);
 const chamber = computed(() => page.props.current_chamber);
+const roles = computed(() => page.props.auth?.roles ?? []);
 
 const logoutForm = useForm({});
 
 const logout = () => {
     logoutForm.post(route('logout'));
 };
+
+const nav = [
+    { label: 'Dashboard', route: 'dashboard' },
+    { label: 'Clients', route: 'clients.index' },
+    { label: 'Matters', route: 'matters.index' },
+    { label: 'Hearings', route: 'hearings.index' },
+    { label: 'Tasks', route: 'tasks.index' },
+    { label: 'Documents', route: 'documents.index' },
+    { label: 'Invoices', route: 'fees.invoices' },
+];
+
+const isActive = (name) => route().current(name);
 </script>
 
 <template>
@@ -27,6 +40,12 @@ const logout = () => {
                     >
                         {{ chamber.name }}
                     </span>
+                    <span
+                        v-if="user?.is_platform_admin"
+                        class="hidden rounded-md bg-antique-gold/15 px-2 py-1 text-xs font-medium text-antique-gold sm:inline"
+                    >
+                        Super Admin
+                    </span>
                 </div>
                 <div class="flex items-center gap-3 text-sm">
                     <span class="text-muted">{{ user?.name }}</span>
@@ -42,8 +61,42 @@ const logout = () => {
             </div>
         </header>
 
-        <main class="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
-            <slot />
-        </main>
+        <div class="mx-auto flex w-full max-w-7xl gap-6 px-4 py-6 sm:px-6">
+            <aside class="hidden w-52 shrink-0 lg:block">
+                <nav class="space-y-1 rounded-xl border border-border bg-card p-2 shadow-sm">
+                    <Link
+                        v-for="item in nav"
+                        :key="item.route"
+                        :href="route(item.route)"
+                        class="block rounded-lg px-3 py-2 text-sm font-medium transition"
+                        :class="
+                            isActive(item.route)
+                                ? 'bg-antique-gold/15 text-heading'
+                                : 'text-muted hover:bg-page-bg hover:text-heading'
+                        "
+                    >
+                        {{ item.label }}
+                    </Link>
+                </nav>
+                <p v-if="roles.length" class="mt-3 px-2 text-[11px] text-muted">
+                    Roles: {{ roles.join(', ') }}
+                </p>
+            </aside>
+
+            <main class="min-w-0 flex-1">
+                <div class="mb-4 flex flex-wrap gap-2 lg:hidden">
+                    <Link
+                        v-for="item in nav"
+                        :key="`m-${item.route}`"
+                        :href="route(item.route)"
+                        class="rounded-full border border-border px-3 py-1 text-xs"
+                        :class="isActive(item.route) ? 'bg-antique-gold/15 text-heading' : 'text-muted'"
+                    >
+                        {{ item.label }}
+                    </Link>
+                </div>
+                <slot />
+            </main>
+        </div>
     </div>
 </template>

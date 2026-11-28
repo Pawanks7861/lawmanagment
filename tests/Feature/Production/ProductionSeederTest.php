@@ -40,7 +40,8 @@ class ProductionSeederTest extends TestCase
         $this->assertNotNull($owner);
         $this->assertNotNull($owner->current_chamber_id);
         $this->assertTrue($owner->hasRole('chamber_owner'));
-        $this->assertFalse((bool) $owner->is_platform_admin);
+        $this->assertTrue($owner->hasRole('platform_super_admin'));
+        $this->assertTrue((bool) $owner->is_platform_admin);
     }
 
     public function test_production_seeder_is_idempotent(): void

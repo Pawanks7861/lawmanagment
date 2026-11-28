@@ -45,7 +45,8 @@ const formatWhen = (iso) => {
                     Welcome{{ userName ? `, ${userName}` : '' }}
                 </h1>
                 <p class="mt-1 text-sm text-muted">
-                    Chamber overview. Add clients and matters as you grow the practice.
+                    Super Admin chamber overview. Use the sidebar to manage clients, matters,
+                    hearings, tasks, documents, and invoices.
                 </p>
             </div>
 
