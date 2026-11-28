@@ -135,10 +135,14 @@ Route::prefix('v1')->group(function () {
         Route::get('conflict-check', ConflictCheckController::class);
         Route::post('conflict-checks', [ConflictCheckStoreController::class, 'store']);
 
-        Route::apiResource('clients', ClientController::class)->except(['destroy']);
+        Route::apiResource('clients', ClientController::class)
+            ->except(['destroy'])
+            ->names('api.clients');
         Route::post('clients/{client}/archive', [ClientController::class, 'archive']);
 
-        Route::apiResource('matters', MatterController::class)->except(['destroy']);
+        Route::apiResource('matters', MatterController::class)
+            ->except(['destroy'])
+            ->names('api.matters');
         Route::post('matters/{matter}/archive', [MatterController::class, 'archive']);
 
         Route::get('matters/{matter}/assignments', [MatterAssignmentController::class, 'index']);

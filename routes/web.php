@@ -26,10 +26,27 @@ Route::middleware(['auth', 'user.active'])->group(function () {
 
     Route::middleware('chamber')->group(function () {
         Route::get('/dashboard', DashboardController::class)->name('dashboard');
+
         Route::get('/clients', [ClientsController::class, 'index'])->name('clients.index');
+        Route::get('/clients/create', [ClientsController::class, 'create'])->name('clients.create');
+        Route::post('/clients', [ClientsController::class, 'store'])->name('clients.store');
+        Route::delete('/clients/{client}', [ClientsController::class, 'destroy'])->name('clients.destroy');
+
         Route::get('/matters', [MattersController::class, 'index'])->name('matters.index');
+        Route::get('/matters/create', [MattersController::class, 'create'])->name('matters.create');
+        Route::post('/matters', [MattersController::class, 'store'])->name('matters.store');
+        Route::delete('/matters/{matter}', [MattersController::class, 'destroy'])->name('matters.destroy');
+
         Route::get('/hearings', [HearingsController::class, 'index'])->name('hearings.index');
+        Route::get('/hearings/create', [HearingsController::class, 'create'])->name('hearings.create');
+        Route::post('/hearings', [HearingsController::class, 'store'])->name('hearings.store');
+        Route::delete('/hearings/{hearing}', [HearingsController::class, 'destroy'])->name('hearings.destroy');
+
         Route::get('/tasks', [TasksController::class, 'index'])->name('tasks.index');
+        Route::get('/tasks/create', [TasksController::class, 'create'])->name('tasks.create');
+        Route::post('/tasks', [TasksController::class, 'store'])->name('tasks.store');
+        Route::delete('/tasks/{task}', [TasksController::class, 'destroy'])->name('tasks.destroy');
+
         Route::get('/documents', [DocumentsController::class, 'index'])->name('documents.index');
         Route::get('/fees/invoices', [InvoicesController::class, 'index'])->name('fees.invoices');
     });

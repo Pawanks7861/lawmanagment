@@ -1,0 +1,57 @@
+<?php
+
+namespace Tests\Feature\Inertia;
+
+use App\Models\Client;
+use App\Models\User;
+use Database\Seeders\ProductionSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class SuperAdminCrudTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_super_admin_can_create_and_delete_client(): void
+    {
+        $this->seed(ProductionSeeder::class);
+
+        $admin = User::query()->where('email', 'admin@advocatesuite.local')->firstOrFail();
+        $this->assertTrue((bool) $admin->is_platform_admin);
+        $this->assertTrue($admin->can('create', Client::class));
+
+        $this->actingAs($admin)
+            ->get('/clients/create')
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('Clients/Create'));
+
+        $this->actingAs($admin)
+            ->post('/clients', [
+                'client_type' => 'individual',
+                'name' => 'Ravi Sharma',
+                'mobile' => '9876543210',
+                'email' => 'ravi@example.com',
+                'city' => 'Delhi',
+            ])
+            ->assertRedirect('/clients');
+
+        $client = Client::query()->where('name', 'Ravi Sharma')->first();
+        $this->assertNotNull($client);
+
+        $this->actingAs($admin)
+            ->delete('/clients/'.$client->id)
+            ->assertRedirect('/clients');
+
+        $this->assertSoftDeleted($client);
+    }
+
+    public function test_super_admin_can_open_all_module_indexes(): void
+    {
+        $this->seed(ProductionSeeder::class);
+        $admin = User::query()->where('email', 'admin@advocatesuite.local')->firstOrFail();
+
+        foreach (['/clients', '/matters', '/hearings', '/tasks', '/documents', '/fees/invoices'] as $path) {
+            $this->actingAs($admin)->get($path)->assertOk();
+        }
+    }
+}

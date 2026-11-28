@@ -11,6 +11,8 @@ class DocumentsController extends Controller
 {
     public function index(Request $request): Response
     {
+        $this->authorize('viewAny', Document::class);
+
         $chamberId = (int) app('current_chamber_id');
 
         $documents = Document::forChamber($chamberId)

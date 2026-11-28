@@ -1,18 +1,38 @@
 <script setup>
-defineProps({
+import { Link, router } from '@inertiajs/vue3';
+
+const props = defineProps({
     title: { type: String, required: true },
     subtitle: { type: String, default: '' },
     empty: { type: String, default: 'No records yet.' },
     rows: { type: Array, default: () => [] },
     columns: { type: Array, required: true },
+    createHref: { type: String, default: '' },
+    createLabel: { type: String, default: 'Add' },
+    destroyRoute: { type: String, default: '' },
 });
+
+const destroyRow = (row) => {
+    if (!props.destroyRoute || !row?.id) return;
+    if (!confirm('Delete this record?')) return;
+    router.delete(route(props.destroyRoute, row.id));
+};
 </script>
 
 <template>
     <div class="space-y-4">
-        <div>
-            <h1 class="font-serif text-2xl font-semibold text-heading">{{ title }}</h1>
-            <p v-if="subtitle" class="mt-1 text-sm text-muted">{{ subtitle }}</p>
+        <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+                <h1 class="font-serif text-2xl font-semibold text-heading">{{ title }}</h1>
+                <p v-if="subtitle" class="mt-1 text-sm text-muted">{{ subtitle }}</p>
+            </div>
+            <Link
+                v-if="createHref"
+                :href="createHref"
+                class="rounded-lg bg-antique-gold px-4 py-2 text-sm font-semibold text-white hover:opacity-90"
+            >
+                {{ createLabel }}
+            </Link>
         </div>
 
         <div class="overflow-hidden rounded-xl border border-border bg-card shadow-sm">
@@ -24,6 +44,7 @@ defineProps({
                             <th v-for="col in columns" :key="col.key" class="px-4 py-3 font-medium">
                                 {{ col.label }}
                             </th>
+                            <th v-if="destroyRoute" class="px-4 py-3 font-medium">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-border">
@@ -32,6 +53,15 @@ defineProps({
                                 <slot :name="col.key" :row="row">
                                     {{ col.format ? col.format(row) : row[col.key] ?? '—' }}
                                 </slot>
+                            </td>
+                            <td v-if="destroyRoute" class="px-4 py-3">
+                                <button
+                                    type="button"
+                                    class="text-xs font-medium text-red-600 hover:underline"
+                                    @click="destroyRow(row)"
+                                >
+                                    Delete
+                                </button>
                             </td>
                         </tr>
                     </tbody>

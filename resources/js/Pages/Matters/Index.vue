@@ -21,9 +21,12 @@ const columns = [
         <DataListPage
             title="Matters"
             subtitle="Active and archived matters"
-            empty="No matters yet."
+            empty="No matters yet. Add a client first, then create a matter."
             :rows="matters"
             :columns="columns"
+            :create-href="route('matters.create')"
+            create-label="Add matter"
+            destroy-route="matters.destroy"
         />
     </AppLayout>
 </template>

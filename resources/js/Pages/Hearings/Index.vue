@@ -32,9 +32,12 @@ const columns = [
         <DataListPage
             title="Hearings"
             subtitle="Court diary listings"
-            empty="No hearings scheduled."
+            empty="No hearings scheduled. Create a matter first, then schedule."
             :rows="hearings"
             :columns="columns"
+            :create-href="route('hearings.create')"
+            create-label="Schedule hearing"
+            destroy-route="hearings.destroy"
         />
     </AppLayout>
 </template>

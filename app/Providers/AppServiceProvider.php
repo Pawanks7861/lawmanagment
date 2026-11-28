@@ -58,6 +58,16 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
 
+        // Platform Super Admin may perform any ability in the system.
+        Gate::before(function ($user, string $ability) {
+            if ($user instanceof \App\Models\User
+                && ($user->is_platform_admin || $user->hasRole('platform_super_admin'))) {
+                return true;
+            }
+
+            return null;
+        });
+
         Gate::policy(Client::class, ClientPolicy::class);
         Gate::policy(Matter::class, MatterPolicy::class);
         Gate::policy(Hearing::class, HearingPolicy::class);

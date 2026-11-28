@@ -11,6 +11,8 @@ class InvoicesController extends Controller
 {
     public function index(Request $request): Response
     {
+        $this->authorize('viewAny', Invoice::class);
+
         $chamberId = (int) app('current_chamber_id');
 
         $invoices = Invoice::forChamber($chamberId)

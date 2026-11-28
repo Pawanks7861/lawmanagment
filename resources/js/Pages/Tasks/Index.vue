@@ -25,9 +25,12 @@ const columns = [
         <DataListPage
             title="Tasks"
             subtitle="Chamber task board"
-            empty="No tasks yet."
+            empty="No tasks yet. Add one to track chamber work."
             :rows="tasks"
             :columns="columns"
+            :create-href="route('tasks.create')"
+            create-label="Add task"
+            destroy-route="tasks.destroy"
         />
     </AppLayout>
 </template>

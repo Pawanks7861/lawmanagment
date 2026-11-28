@@ -95,6 +95,12 @@ const isActive = (name) => route().current(name);
                         {{ item.label }}
                     </Link>
                 </div>
+                <div
+                    v-if="page.props.flash?.success"
+                    class="mb-4 rounded-lg border border-antique-gold/30 bg-antique-gold/10 px-4 py-2 text-sm text-heading"
+                >
+                    {{ page.props.flash.success }}
+                </div>
                 <slot />
             </main>
         </div>

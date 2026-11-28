@@ -23,9 +23,12 @@ const columns = [
         <DataListPage
             title="Clients"
             subtitle="Chamber client registry"
-            empty="No clients yet. Add clients as you onboard matters."
+            empty="No clients yet. Use Add client to create one."
             :rows="clients"
             :columns="columns"
+            :create-href="route('clients.create')"
+            create-label="Add client"
+            destroy-route="clients.destroy"
         />
     </AppLayout>
 </template>

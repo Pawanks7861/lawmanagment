@@ -1,0 +1,71 @@
+<script setup>
+import AppLayout from '@/Layouts/AppLayout.vue';
+import FormPage from '@/Components/FormPage.vue';
+import { Head, Link, useForm } from '@inertiajs/vue3';
+
+const props = defineProps({
+    matters: { type: Array, default: () => [] },
+});
+
+const form = useForm({
+    title: '',
+    matter_id: '',
+    description: '',
+    priority: 'medium',
+    status: 'pending',
+    due_date: '',
+});
+
+const submit = () => form.post(route('tasks.store'));
+</script>
+
+<template>
+    <AppLayout>
+        <Head title="Add task" />
+        <FormPage title="Add task" subtitle="Assign chamber work">
+            <form class="space-y-4" @submit.prevent="submit">
+                <div class="space-y-1">
+                    <label class="text-sm font-medium">Title</label>
+                    <input v-model="form.title" required class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
+                </div>
+                <div class="space-y-1">
+                    <label class="text-sm font-medium">Matter (optional)</label>
+                    <select v-model="form.matter_id" class="w-full rounded-lg border border-border px-3 py-2 text-sm">
+                        <option value="">None</option>
+                        <option v-for="m in matters" :key="m.id" :value="m.id">
+                            {{ m.matter_number }} — {{ m.title }}
+                        </option>
+                    </select>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="space-y-1">
+                        <label class="text-sm font-medium">Priority</label>
+                        <select v-model="form.priority" class="w-full rounded-lg border border-border px-3 py-2 text-sm">
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-sm font-medium">Due date</label>
+                        <input v-model="form.due_date" type="date" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-sm font-medium">Description</label>
+                    <textarea v-model="form.description" rows="3" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
+                </div>
+                <div class="flex gap-3">
+                    <button
+                        type="submit"
+                        class="rounded-lg bg-antique-gold px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+                        :disabled="form.processing"
+                    >
+                        Save task
+                    </button>
+                    <Link :href="route('tasks.index')" class="rounded-lg border border-border px-4 py-2 text-sm">Cancel</Link>
+                </div>
+            </form>
+        </FormPage>
+    </AppLayout>
+</template>
