@@ -5,8 +5,8 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 
 /**
- * Default entry point is production-safe system seed + local chamber owner only.
- * Full demo datasets run only when SEED_DEMO=true outside production.
+ * Default: production-safe roles + chamber owner (login-ready).
+ * Full demo datasets only when SEED_DEMO=true outside production.
  */
 class DatabaseSeeder extends Seeder
 {
@@ -17,8 +17,6 @@ class DatabaseSeeder extends Seeder
         ]);
 
         if (app()->environment('production')) {
-            $this->command?->info('Skipped local/demo seeders (APP_ENV=production).');
-
             return;
         }
 
@@ -27,12 +25,6 @@ class DatabaseSeeder extends Seeder
             $this->call([
                 DevelopmentSeeder::class,
             ]);
-
-            return;
         }
-
-        $this->call([
-            LocalChamberOwnerSeeder::class,
-        ]);
     }
 }

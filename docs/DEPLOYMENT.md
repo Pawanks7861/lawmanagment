@@ -52,13 +52,17 @@ For a single-host Inertia app, leave `SESSION_DOMAIN` empty (host-only cookies) 
 2. Set the domain **document root** to `.../public`.
 3. PHP 8.2+ with required extensions.
 4. `composer install --no-dev -o`
-5. Copy `.env`, `php artisan key:generate`, migrate, `php artisan db:seed --class=ProductionSeeder`
-6. Create admin: `php artisan platform:bootstrap-admin` then `php artisan platform:provision-chamber --activate` (or local owner seeder only outside production).
-7. `npm ci && npm run build` (on a machine with Node, then upload `public/build` if the host has no Node).
-8. Permissions: `storage/` and `bootstrap/cache/` writable.
-9. Cron: `* * * * * php /path/to/artisan schedule:run`
-10. Queue worker if available.
-11. Force HTTPS (AutoSSL).
+5. Copy `.env`, set `DB_*`, `DB_COLLATION=utf8mb4_unicode_ci`, and seed login vars (`SEED_OWNER_EMAIL` / `SEED_OWNER_PASSWORD`).
+6. `php artisan key:generate`
+7. `php artisan migrate --force`
+8. `php artisan db:seed --class=ProductionSeeder --force`  
+   Creates roles + a chamber owner you can log in with immediately (defaults: `admin@advocatesuite.local` / `Password@123` unless overridden in `.env`).
+9. `npm ci && npm run build` (or upload `public/build`).
+10. Permissions: `storage/` and `bootstrap/cache/` writable.
+11. Cron: `* * * * * php /path/to/artisan schedule:run`
+12. Queue worker if available.
+13. Force HTTPS (AutoSSL).
+14. Change `SEED_OWNER_PASSWORD` after first login.
 
 ## 4. Linux VPS
 

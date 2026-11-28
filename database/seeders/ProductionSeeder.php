@@ -5,8 +5,8 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 
 /**
- * Production-safe system seed only — no chambers, clients, cases, or demo users.
- * Idempotent: safe to re-run.
+ * Production-safe system seed + chamber owner bootstrap (from .env).
+ * Idempotent: safe to re-run. No demo clients/matters/hearings.
  */
 class ProductionSeeder extends Seeder
 {
@@ -15,9 +15,9 @@ class ProductionSeeder extends Seeder
         $this->call([
             RolesAndPermissionsSeeder::class,
             SystemSettingsSeeder::class,
+            ChamberOwnerSeeder::class,
         ]);
 
-        $this->command?->info('Production system seed complete.');
-        $this->command?->warn('Create the initial Platform Super Admin with: php artisan platform:bootstrap-admin');
+        $this->command?->info('Production system seed complete (roles + chamber owner).');
     }
 }

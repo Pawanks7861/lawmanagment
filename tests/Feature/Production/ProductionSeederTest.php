@@ -21,19 +21,26 @@ class ProductionSeederTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_production_seeder_creates_roles_and_permissions_only(): void
+    public function test_production_seeder_creates_roles_and_login_ready_chamber_owner(): void
     {
         $this->seed(ProductionSeeder::class);
 
         $this->assertTrue(Role::query()->where('name', 'platform_super_admin')->exists());
         $this->assertTrue(Permission::query()->where('name', 'clients.view')->exists());
-        $this->assertSame(0, Chamber::query()->count());
+
+        $this->assertSame(1, Chamber::query()->count());
+        $this->assertSame(1, User::query()->count());
         $this->assertSame(0, Client::query()->count());
         $this->assertSame(0, Matter::query()->count());
         $this->assertSame(0, Hearing::query()->count());
         $this->assertSame(0, Invoice::query()->count());
         $this->assertSame(0, Payment::query()->count());
-        $this->assertSame(0, User::query()->count());
+
+        $owner = User::query()->where('email', 'admin@advocatesuite.local')->first();
+        $this->assertNotNull($owner);
+        $this->assertNotNull($owner->current_chamber_id);
+        $this->assertTrue($owner->hasRole('chamber_owner'));
+        $this->assertFalse((bool) $owner->is_platform_admin);
     }
 
     public function test_production_seeder_is_idempotent(): void
@@ -46,6 +53,8 @@ class ProductionSeederTest extends TestCase
 
         $this->assertSame($roleCount, Role::query()->count());
         $this->assertSame($permCount, Permission::query()->count());
+        $this->assertSame(1, User::query()->count());
+        $this->assertSame(1, Chamber::query()->count());
     }
 
     public function test_demo_seeder_blocked_in_production_environment(): void
@@ -57,7 +66,7 @@ class ProductionSeederTest extends TestCase
         (new DemoSeeder)->run();
     }
 
-    public function test_database_seeder_skips_demo_when_seed_demo_false(): void
+    public function test_database_seeder_creates_chamber_owner_when_seed_demo_false(): void
     {
         putenv('SEED_DEMO=false');
         $_ENV['SEED_DEMO'] = 'false';
@@ -65,8 +74,11 @@ class ProductionSeederTest extends TestCase
 
         Artisan::call('db:seed', ['--force' => true]);
 
-        $this->assertSame(0, Chamber::query()->count());
+        $this->assertSame(1, Chamber::query()->count());
         $this->assertTrue(Role::query()->where('name', 'chamber_owner')->exists());
+        $this->assertTrue(
+            User::query()->where('email', 'admin@advocatesuite.local')->exists()
+        );
 
         putenv('SEED_DEMO');
         unset($_ENV['SEED_DEMO'], $_SERVER['SEED_DEMO']);
