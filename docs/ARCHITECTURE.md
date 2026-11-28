@@ -2,16 +2,13 @@
 
 ## Overview
 
-Advocate Suite is a multi-tenant Legal Practice Management System. **Laravel 11** owns all business logic, validation, authorization, persistence, workflows, and audit logging. **Next.js 15** (App Router) is the SPA/SSR frontend and talks to Laravel only through versioned REST APIs.
+Advocate Suite is a multi-tenant Legal Practice Management System. **Laravel** owns business logic, validation, authorization, persistence, workflows, and audit logging. The primary browser UI is **Inertia.js + Vue 3** served from the same Laravel origin (tiwanaerp-style monolith). Versioned **REST `/api/v1`** remains available for integrations and gradual migration of remaining screens.
 
 ```
-Browser (localhost:3000)
-    │  cookie session + CSRF
+Browser (localhost:8000)
+    │  same-origin session
     ▼
-Next.js frontend
-    │  credentials: include
-    ▼
-Laravel API (localhost:8000)  /api/v1/*
+Laravel (Inertia web + /api/v1)
     │
     ▼
 MySQL 8  +  private file storage
@@ -19,9 +16,9 @@ MySQL 8  +  private file storage
 
 ## Principles
 
-1. Laravel owns business rules; Next.js never connects to MySQL.
-2. No Blade/Inertia application UI.
-3. API version prefix: `/api/v1/`.
+1. Laravel owns business rules; the Vue UI never connects to MySQL.
+2. Primary UI is Inertia (not a separate Next.js SPA).
+3. API version prefix: `/api/v1/` (kept during migration).
 4. Controllers stay thin; Services/Actions hold transactions.
 5. Chamber (organization) isolation on every tenant-owned query.
 6. Matter-level authorization in addition to Spatie roles/permissions.
@@ -29,76 +26,36 @@ MySQL 8  +  private file storage
 
 ## Authentication
 
-First-party SPA authentication via **Laravel Sanctum** (stateful cookies):
+### Browser (Inertia)
+
+Standard Laravel session auth:
+
+1. `GET /login` → Inertia `Auth/Login`
+2. `POST /login`
+3. `GET /dashboard` (middleware `auth`, `user.active`, `chamber`)
+
+### API (optional / legacy SPA clients)
+
+Sanctum stateful cookies still supported for `/api/v1`:
 
 1. `GET /sanctum/csrf-cookie`
 2. `POST /api/v1/auth/login` with `X-XSRF-TOKEN`
-3. Subsequent requests include session cookie + CSRF header
-
-Credentials are **not** stored in `localStorage`.
-
-### Cookie / CORS (local)
-
-| Setting | Value |
-|---------|-------|
-| `FRONTEND_URL` | `http://localhost:3000` |
-| `SANCTUM_STATEFUL_DOMAINS` | `localhost:3000,127.0.0.1:3000` |
-| `SESSION_DOMAIN` | `localhost` |
-| CORS `supports_credentials` | `true` |
-| SameSite | `lax` (Laravel default) |
-
-### Production subdomain sketch
-
-- Frontend: `https://app.example.com`
-- API: `https://api.example.com`
-- `SESSION_DOMAIN=.example.com`
-- `SANCTUM_STATEFUL_DOMAINS=app.example.com`
-- HTTPS required; `SESSION_SECURE_COOKIE=true`
 
 ## Multi-tenancy
 
 - Each chamber is an isolated tenant (`chamber_id` on tenant tables).
-- Middleware `EnsureChamberAccess` resolves `current_chamber_id` from the authenticated user.
-- Eloquent trait/scope `BelongsToChamber` constrains queries.
-- Policies re-check chamber membership and matter assignment.
+- `EnsureChamberAccess` sets `current_chamber_id` from the authenticated user.
+- Platform admins may pass `X-Chamber-Id` on API requests.
 
-## Authorization
-
-- **Spatie Laravel Permission** for chamber-scoped roles and custom permissions.
-- Laravel Policies for model-level checks.
-- Client portal users only see explicitly shared matters/documents.
-- Platform super admin does **not** get default access to confidential legal documents.
-
-## Backend layout
+## Front-end structure
 
 ```
-backend/app/
-  Http/Controllers/Api/V1/
-  Http/Requests/
-  Http/Resources/
-  Models/
-  Policies/
-  Services/
-  Actions/
-  Events/ Listeners/ Jobs/ Notifications/
-  Enums/ Support/
+resources/js/
+  Pages/          Inertia pages (Auth, Dashboard, …)
+  Layouts/        AppLayout, GuestLayout
+  app.js          createInertiaApp + Ziggy
 ```
 
-## Frontend layout
+## Deployment shape
 
-```
-frontend/src/
-  app/(auth)/ (chamber)/ (client)/ (platform-admin)/
-  components/ layout ui dashboard clients matters hearings documents finance
-  lib/ api auth permissions validations utils
-  types/
-```
-
-## Optional AI (later)
-
-Provider adapters behind feature flags. Core product works with AI disabled. No automatic filing, no unreviewed authoritative deadlines, no private file upload to AI without consent.
-
-## External court data
-
-Adapter interface only: `manual` | `authorized_api` | `file_import`.  
-No CAPTCHA bypass or unauthorized scraping. Application is fully usable without automatic court sync.
+Single document root: `public/`. Build assets with `npm run build`. No separate Node SSR process is required for the Inertia UI.

@@ -10,7 +10,7 @@ After=network.target mysql.service
 Type=simple
 User=www-data
 Group=www-data
-WorkingDirectory=/var/www/advocate-suite/backend
+WorkingDirectory=/var/www/advocate-suite
 ExecStart=/usr/bin/php artisan queue:work database --sleep=3 --tries=3 --timeout=120 --max-time=3600
 Restart=always
 RestartSec=5

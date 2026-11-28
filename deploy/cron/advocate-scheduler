@@ -2,4 +2,4 @@
 # Replace /var/www/advocate-suite with the staging deploy path.
 # Use a single scheduler host only to avoid duplicate scheduled jobs.
 
-* * * * * cd /var/www/advocate-suite/backend && /usr/bin/php artisan schedule:run >> /var/log/advocate-suite/scheduler.log 2>&1
+* * * * * cd /var/www/advocate-suite && /usr/bin/php artisan schedule:run >> /var/log/advocate-suite/scheduler.log 2>&1

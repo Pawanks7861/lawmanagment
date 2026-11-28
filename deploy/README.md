@@ -4,15 +4,16 @@ These files are **templates**. They do not prove a host is ready until applied a
 
 | Path | Purpose |
 |------|---------|
-| `nginx/advocate-suite.conf` | TLS reverse proxy for Next (`app.`) + Laravel public (`api.`) |
+| `nginx/advocate-suite.conf` | TLS for Laravel `public/` (Inertia + `/api`) |
 | `supervisor/advocate-queue.conf` | Queue workers with autorestart |
-| `systemd/advocate-next.service` | Next.js production process |
-| `systemd/advocate-queue.service` | Queue workers via systemd (alternative to Supervisor) |
+| `systemd/advocate-queue.service` | Queue workers via systemd |
 | `cron/advocate-scheduler` | `* * * * * schedule:run` |
+
+> Note: `advocate-next.service` is obsolete after the Inertia monolith migration. Prefer a single PHP-FPM site with Vite-built assets in `public/build`.
 
 ## Prerequisites checklist
 
-See `docs/PHASE_7C_STAGING_CHECKLIST.md`.
+See `docs/PHASE_7C_STAGING_CHECKLIST.md` (paths may still mention historical `backend/` layout).
 
 ## Do not
 

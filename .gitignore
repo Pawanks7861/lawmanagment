@@ -3,36 +3,42 @@
 Thumbs.db
 .idea/
 .vscode/
+.fleet/
 *.swp
 *.log
 
 # Environment secrets
 .env
+.env.backup
+.env.production
 .env.local
 .env.*.local
-backend/.env
-frontend/.env.local
-frontend/.env.production.local
+auth.json
 
 # Dependencies / build
-backend/vendor/
-frontend/node_modules/
-frontend/.next/
-frontend/out/
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
 
 # Laravel
-backend/storage/*.key
-backend/storage/pail
-backend/public/storage
-backend/database/*.sqlite
+/storage/*.key
+/storage/pail
+/database/*.sqlite
+.phpunit.result.cache
+/.phpunit.cache
 
 # Private uploaded documents (never commit)
-backend/storage/app/private/
+/storage/app/private/
 
 # Test / coverage
-backend/coverage/
-frontend/coverage/
+/coverage
+Homestead.json
+Homestead.yaml
 
 # Misc
 *.bak
 *.tmp
+npm-debug.log
+yarn-error.log

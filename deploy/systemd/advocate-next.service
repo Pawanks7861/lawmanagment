@@ -1,17 +1,5 @@
-[Unit]
-Description=Advocate Suite Next.js frontend
-After=network.target
-
-[Service]
-Type=simple
-User=www-data
-WorkingDirectory=/var/www/advocate-suite/frontend
-Environment=NODE_ENV=production
-Environment=PORT=3000
-ExecStart=/usr/bin/npm run start -- -p 3000
-Restart=always
-RestartSec=5
-TimeoutStopSec=20
-
-[Install]
-WantedBy=multi-user.target
+# OBSOLETE — Next.js frontend removed in the Inertia monolith migration.
+# Keep this file only as a historical note. Do not enable on new hosts.
+#
+# Use Nginx/Apache document root → /var/www/advocate-suite/public
+# and Vite production assets in public/build (npm run build).
