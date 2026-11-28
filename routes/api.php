@@ -153,7 +153,8 @@ Route::prefix('v1')->group(function () {
         Route::post('matters/{matter}/notes', [MatterNoteController::class, 'store']);
         Route::delete('matters/{matter}/notes/{note}', [MatterNoteController::class, 'destroy']);
 
-        Route::apiResource('court-cases', CourtCaseController::class);
+        Route::apiResource('court-cases', CourtCaseController::class)
+            ->names('api.court-cases');
         Route::get('court-cases/{court_case}/parties', [CourtCasePartyController::class, 'index']);
         Route::post('court-cases/{court_case}/parties', [CourtCasePartyController::class, 'store']);
         Route::patch('court-cases/{court_case}/parties/{party}', [CourtCasePartyController::class, 'update']);
@@ -228,7 +229,8 @@ Route::prefix('v1')->group(function () {
         Route::post('cause-lists/import', [CauseListController::class, 'import']);
         Route::post('cause-lists/import-preview', [CauseListController::class, 'importPreview']);
         Route::post('cause-lists/import-commit', [CauseListController::class, 'importCommit']);
-        Route::apiResource('cause-lists', CauseListController::class);
+        Route::apiResource('cause-lists', CauseListController::class)
+            ->names('api.cause-lists');
 
         Route::post('cause-lists/{cause_list}/entries', [CauseListEntryController::class, 'store']);
         Route::patch('cause-list-entries/{cause_list_entry}', [CauseListEntryController::class, 'update']);
