@@ -54,17 +54,32 @@ export default function ClientDetailPage() {
   if (!client) return null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader
+        breadcrumbs={[
+          { label: "Clients", href: "/clients" },
+          { label: client.client_number || "Client" },
+        ]}
         title={client.name}
-        description={`${client.client_number} · ${client.client_type}`}
+        meta={`${client.client_number} · ${client.client_type}`}
+        status={<StatusBadge status={client.onboarding_status} />}
         action={
-          <Button asChild variant="outline" size="sm">
-            <Link href={`/clients/${client.id}/edit`}>
-              <Pencil className="h-4 w-4" />
-              Edit
-            </Link>
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <PermissionGuard permission="matters.create">
+              <Button asChild size="sm">
+                <Link href={`/matters/new?client_id=${client.id}`}>
+                  <Plus className="h-4 w-4" />
+                  Create matter
+                </Link>
+              </Button>
+            </PermissionGuard>
+            <Button asChild variant="outline" size="sm">
+              <Link href={`/clients/${client.id}/edit`}>
+                <Pencil className="h-4 w-4" />
+                Edit
+              </Link>
+            </Button>
+          </div>
         }
       />
 
@@ -74,7 +89,7 @@ export default function ClientDetailPage() {
           <TabsTrigger value="matters">Matters</TabsTrigger>
           <TabsTrigger value="documents">Documents</TabsTrigger>
           <TabsTrigger value="fees">Fees</TabsTrigger>
-          <TabsTrigger value="notes">Notes</TabsTrigger>
+          <TabsTrigger value="notes">Communication</TabsTrigger>
         </TabsList>
 
         <TabsContent value="overview">

@@ -160,7 +160,7 @@ export default function DocumentsPage() {
         pageCount={meta.pageCount}
         onPageChange={setPageIndex}
         total={meta.total}
-        emptyTitle="No documents"
+        emptyTitle="No documents uploaded yet."
         emptyDescription="Upload a file or generate a draft from templates."
       />
 

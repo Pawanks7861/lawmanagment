@@ -86,13 +86,14 @@ export default function ClientsPage() {
   const meta = data ? pageFromMeta(data.meta) : { pageCount: 1, total: 0 };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader
+        breadcrumbs={[{ label: "Clients" }]}
         title="Clients"
         description="Manage client profiles, contacts, and retainers."
         action={
           <PermissionGuard permission="clients.create">
-            <Button asChild>
+            <Button asChild size="sm">
               <Link href="/clients/new">
                 <Plus className="h-4 w-4" />
                 New client
@@ -140,8 +141,8 @@ export default function ClientsPage() {
         total={meta.total}
         onPageChange={setPageIndex}
         isLoading={isLoading}
-        emptyTitle="No clients yet"
-        emptyDescription="Create your first client or check that the API is running."
+        emptyTitle="No clients added yet."
+        emptyDescription="Add a client to begin matter and case management."
       />
     </div>
   );

@@ -101,7 +101,8 @@ export default function PlatformChambersPage() {
             {rows.length === 0 && !error ? (
               <tr>
                 <td className="px-4 py-6 text-[#80796F]" colSpan={5}>
-                  No chambers found.
+                  No chambers registered yet. Provision the first chamber with{" "}
+                  <code className="text-xs">php artisan platform:provision-chamber</code>.
                 </td>
               </tr>
             ) : null}

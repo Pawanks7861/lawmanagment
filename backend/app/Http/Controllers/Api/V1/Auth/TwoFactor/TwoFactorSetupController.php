@@ -40,11 +40,15 @@ class TwoFactorSetupController extends Controller
     public function status(Request $request): JsonResponse
     {
         $user = $request->user();
+        $systemEnabled = $this->twoFactor->systemEnabled();
 
         return response()->json([
-            'enabled' => $this->twoFactor->isEnabled($user),
-            'confirmed_at' => $user->two_factor_confirmed_at,
-            'has_pending_setup' => $user->two_factor_secret !== null && $user->two_factor_confirmed_at === null,
+            'system_enabled' => $systemEnabled,
+            'enabled' => $systemEnabled && $this->twoFactor->isEnabled($user),
+            'confirmed_at' => $systemEnabled ? $user->two_factor_confirmed_at : null,
+            'has_pending_setup' => $systemEnabled
+                && $user->two_factor_secret !== null
+                && $user->two_factor_confirmed_at === null,
         ]);
     }
 }

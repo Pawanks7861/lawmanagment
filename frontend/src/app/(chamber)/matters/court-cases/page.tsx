@@ -254,7 +254,7 @@ export default function CourtCasesPage() {
             router.push(`/matters/${row.matter_id}/cases/${row.id}`);
           }
         }}
-        emptyTitle="No court cases yet"
+        emptyTitle="No court cases registered yet."
         emptyDescription="Register a court proceeding against an existing matter. A matter can hold multiple cases."
       />
     </div>

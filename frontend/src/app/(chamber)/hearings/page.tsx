@@ -208,7 +208,7 @@ export default function HearingsPage() {
         total={meta.total}
         onPageChange={setPageIndex}
         isLoading={isLoading}
-        emptyTitle="No hearings"
+        emptyTitle="No upcoming hearings."
         emptyDescription="Schedule a hearing or open the calendar view."
       />
     </div>

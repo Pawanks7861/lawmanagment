@@ -36,9 +36,12 @@ class ChamberSecuritySettingsController extends Controller
         $this->securitySettings->setRequireTwoFactor($chamberId, $validated['require_two_factor']);
 
         return response()->json([
-            'message' => 'Security settings updated.',
+            'message' => (bool) config('features.two_factor', false)
+                ? 'Security settings updated.'
+                : 'Two-factor authentication is disabled for this deployment.',
             'data' => [
-                'require_two_factor' => $validated['require_two_factor'],
+                'require_two_factor' => $this->securitySettings->requireTwoFactor($chamberId),
+                'system_enabled' => (bool) config('features.two_factor', false),
             ],
         ]);
     }

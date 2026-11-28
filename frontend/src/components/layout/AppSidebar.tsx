@@ -1,90 +1,47 @@
 "use client";
 
-import { LogOut } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { toast } from "sonner";
-import { logout } from "@/lib/api/auth";
-import { useSession } from "@/lib/auth/session";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SidebarBrand, SidebarNav } from "@/components/layout/sidebar-nav";
+import { useShell } from "@/components/layout/shell-context";
 import { cn } from "@/lib/utils";
 
-export function AppSidebar({
-  collapsed = false,
-  className,
-}: {
-  collapsed?: boolean;
-  className?: string;
-}) {
-  const { data: session } = useSession();
-  const router = useRouter();
-  const user = session?.user;
-  const initials = user?.name
-    ?.split(" ")
-    .map((n) => n[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase() ?? "AS";
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-      toast.success("Signed out");
-      router.push("/login");
-      router.refresh();
-    } catch {
-      toast.error("Could not sign out");
-    }
-  };
+export function AppSidebar({ className }: { className?: string }) {
+  const { collapsed, toggleCollapsed } = useShell();
 
   return (
     <aside
+      data-tour="sidebar"
       className={cn(
-        "hidden lg:flex sticky top-0 h-screen flex-col bg-sidebar text-white shrink-0 transition-[width]",
-        collapsed ? "w-[72px]" : "w-[280px]",
+        "fixed inset-y-0 left-0 z-50 hidden flex-col bg-sidebar text-white transition-[width] duration-200 ease-out lg:flex",
+        collapsed ? "w-[4.5rem]" : "w-64",
         className
       )}
     >
-      <div className="shrink-0">
-        <SidebarBrand collapsed={collapsed} />
+      <SidebarBrand collapsed={collapsed} />
+
+      <div className="sidebar-scroll min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-2">
+        <SidebarNav collapsed={collapsed} />
       </div>
 
-      {!collapsed ? (
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3">
-          <SidebarNav />
-        </div>
-      ) : (
-        <div className="min-h-0 flex-1" />
-      )}
-
-      <div className="shrink-0 border-t border-sidebar-secondary bg-sidebar p-4">
-        <div className="flex items-center gap-3">
-          <Avatar className="h-9 w-9">
-            <AvatarFallback>{initials}</AvatarFallback>
-          </Avatar>
-          {!collapsed ? (
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-white">
-                {user?.name ?? "Advocate"}
-              </p>
-              <p className="truncate text-xs text-[#A89F93]">
-                {user?.designation ?? "Senior Advocate"}
-              </p>
-            </div>
-          ) : null}
-          {!collapsed ? (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="text-[#C9C2B8] hover:text-white hover:bg-sidebar-secondary shrink-0"
-              onClick={handleLogout}
-              aria-label="Logout"
-            >
-              <LogOut className="h-4 w-4" />
-            </Button>
-          ) : null}
-        </div>
+      <div className="hidden shrink-0 border-t border-white/10 p-2 lg:block">
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          className={cn(
+            "flex w-full items-center rounded-lg px-3 py-2 text-sm font-medium text-white/70 transition hover:bg-white/5 hover:text-white",
+            collapsed ? "justify-center px-2" : "gap-3"
+          )}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-expanded={!collapsed}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+        >
+          {collapsed ? (
+            <ChevronRight className="h-[18px] w-[18px]" />
+          ) : (
+            <ChevronLeft className="h-[18px] w-[18px]" />
+          )}
+          {!collapsed ? <span>Collapse</span> : <span className="sr-only">Expand</span>}
+        </button>
       </div>
     </aside>
   );

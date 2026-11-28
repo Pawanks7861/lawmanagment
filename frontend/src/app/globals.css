@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 :root {
+  /* Brand — do not change */
   --sidebar: #211c19;
   --sidebar-secondary: #302720;
   --antique-gold: #b58a49;
@@ -14,6 +15,13 @@
   --muted: #80796f;
   --border: #e8e0d5;
   --ring: #b58a49;
+
+  /* Enterprise layout density (structure inspired by Tiwana ERP; colors above) */
+  --sidebar-width: 16rem;
+  --sidebar-collapsed-width: 4.5rem;
+  --topbar-height: 3.5rem;
+  --content-max: 80rem;
+  --radius-enterprise: 0.5rem;
 }
 
 @theme inline {
@@ -45,4 +53,40 @@ body {
 
 * {
   border-color: var(--border);
+}
+
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.28) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.28);
+  border-radius: 999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.45);
+}
+
+.module-tabs-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.module-tabs-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.module-tabs-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
 }

@@ -26,11 +26,30 @@ class TwoFactorService
 
     public function __construct(private readonly Google2FA $google2fa) {}
 
+    /** Global kill-switch for Advocate Suite (config/features.php). */
+    public function systemEnabled(): bool
+    {
+        return (bool) config('features.two_factor', false);
+    }
+
+    public function assertSystemEnabled(): void
+    {
+        if ($this->systemEnabled()) {
+            return;
+        }
+
+        throw ValidationException::withMessages([
+            'two_factor' => ['Two-factor authentication is disabled for this deployment.'],
+        ]);
+    }
+
     /**
      * @return array{secret: string, otpauth_url: string, qr_code_svg: string}
      */
     public function beginSetup(User $user): array
     {
+        $this->assertSystemEnabled();
+
         $phase = $user->enrollmentPhase();
         if ($phase === TwoFactorEnrollmentPhase::Enabled) {
             throw ValidationException::withMessages([
@@ -61,6 +80,8 @@ class TwoFactorService
      */
     public function confirmSetup(User $user, string $code): array
     {
+        $this->assertSystemEnabled();
+
         if ($user->enrollmentPhase() !== TwoFactorEnrollmentPhase::PendingSetup) {
             throw ValidationException::withMessages([
                 'code' => ['Start two-factor setup before confirming.'],
@@ -130,6 +151,8 @@ class TwoFactorService
      */
     public function regenerateRecoveryCodes(User $user): array
     {
+        $this->assertSystemEnabled();
+
         if ($user->enrollmentPhase() !== TwoFactorEnrollmentPhase::Enabled) {
             throw ValidationException::withMessages([
                 'two_factor' => ['Two-factor authentication is not enabled.'],
@@ -148,6 +171,8 @@ class TwoFactorService
 
     public function verifyLoginChallenge(User $user, ?string $code = null, ?string $recoveryCode = null): void
     {
+        $this->assertSystemEnabled();
+
         $this->ensureNotLocked($user);
 
         $verified = false;

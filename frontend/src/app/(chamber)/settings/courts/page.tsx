@@ -79,7 +79,7 @@ export default function CourtsSettingsPage() {
         onPageChange={setPageIndex}
         isLoading={isLoading}
         emptyTitle="No courts"
-        emptyDescription="Add courts via the API or seed demo data in Laravel."
+        emptyDescription="Add courts used by this chamber (no demo courts are required)."
       />
     </div>
   );

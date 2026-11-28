@@ -74,20 +74,29 @@ export function MatterDetailView({ matterId }: MatterDetailViewProps) {
     );
   }
 
-  const subtitle = [matter.matter_number, matter.client?.name].filter(Boolean).join(" · ");
+  const meta = [
+    matter.matter_number,
+    matter.client?.name,
+    matter.category?.name,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader
+        breadcrumbs={[
+          { label: "Matters", href: "/matters" },
+          { label: matter.matter_number || "Matter" },
+        ]}
         title={matter.title}
-        description={subtitle}
+        meta={meta}
+        status={<StatusBadge status={matter.status} />}
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge status={matter.status} />
             <Button
               size="sm"
               variant="outline"
-              className="border-accent-gold text-accent-gold hover:bg-accent-gold/10"
               onClick={() =>
                 pdfExports
                   .matterHistory(matter.id, matter.matter_number)
@@ -105,16 +114,16 @@ export function MatterDetailView({ matterId }: MatterDetailViewProps) {
       />
 
       <Tabs defaultValue="overview" className="space-y-4">
-        <TabsList className="flex h-auto flex-wrap justify-start gap-1 bg-warm-secondary/60 p-1">
+        <TabsList>
           <TabsTrigger value="overview">Overview</TabsTrigger>
           <TabsTrigger value="court-cases">Court Cases</TabsTrigger>
-          <TabsTrigger value="documents">Documents</TabsTrigger>
+          <TabsTrigger value="parties">Parties</TabsTrigger>
           <TabsTrigger value="hearings">Hearings</TabsTrigger>
+          <TabsTrigger value="documents">Documents</TabsTrigger>
+          <TabsTrigger value="orders">Orders</TabsTrigger>
           <TabsTrigger value="tasks">Tasks</TabsTrigger>
           <TabsTrigger value="fees">Fees</TabsTrigger>
           <TabsTrigger value="notes">Notes</TabsTrigger>
-          <TabsTrigger value="parties">Parties</TabsTrigger>
-          <TabsTrigger value="orders">Orders</TabsTrigger>
           <TabsTrigger value="team">Team</TabsTrigger>
           <TabsTrigger value="timeline">Timeline</TabsTrigger>
         </TabsList>

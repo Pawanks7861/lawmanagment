@@ -94,13 +94,14 @@ export default function MattersPage() {
   const meta = data ? pageFromMeta(data.meta) : { pageCount: 1, total: 0 };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader
+        breadcrumbs={[{ label: "Matters" }]}
         title="All matters"
         description="Track civil, corporate, and advisory work."
         action={
           <PermissionGuard permission="matters.create">
-            <Button asChild>
+            <Button asChild size="sm">
               <Link href="/matters/new">
                 <Plus className="h-4 w-4" />
                 New matter
@@ -155,8 +156,8 @@ export default function MattersPage() {
         total={meta.total}
         onPageChange={setPageIndex}
         isLoading={isLoading}
-        emptyTitle="No matters"
-        emptyDescription="Create a matter or connect to the Laravel API."
+        emptyTitle="No matters created yet."
+        emptyDescription="Create a matter for an existing client to continue."
       />
     </div>
   );

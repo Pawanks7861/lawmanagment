@@ -187,7 +187,7 @@ export default function InvoicesPage() {
         total={meta.total}
         onPageChange={setPageIndex}
         onRowClick={(invoice) => router.push(`/fees/invoices/${invoice.id}`)}
-        emptyTitle="No invoices yet"
+        emptyTitle="No invoices created yet."
         emptyDescription="Create your first draft invoice for a client engagement."
       />
     </div>

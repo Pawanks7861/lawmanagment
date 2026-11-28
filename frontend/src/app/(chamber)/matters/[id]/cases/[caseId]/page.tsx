@@ -117,10 +117,15 @@ export default function CourtCaseDetailPage() {
   if (!data) return null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       <PageHeader
+        breadcrumbs={[
+          { label: "Matters", href: "/matters" },
+          { label: "Court Cases", href: "/matters/court-cases" },
+          { label: data.case_number },
+        ]}
         title={data.title || data.case_number}
-        description={[
+        meta={[
           data.case_number,
           data.matter?.client?.name,
           data.court?.name,
@@ -130,9 +135,9 @@ export default function CourtCaseDetailPage() {
         ]
           .filter(Boolean)
           .join(" · ")}
+        status={<StatusBadge status={data.status} />}
         action={
           <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge status={data.status} />
             <Button
               size="sm"
               variant="outline"
@@ -146,22 +151,19 @@ export default function CourtCaseDetailPage() {
             >
               {editing ? "Cancel edit" : "Edit case"}
             </Button>
-            <Button asChild size="sm" className="bg-antique-gold text-white hover:bg-hover-gold">
+            <Button asChild size="sm">
               <Link href={`/hearings/new?matter_id=${matterId}&court_case_id=${caseId}`}>
                 Add hearing
               </Link>
             </Button>
             <Button asChild size="sm" variant="outline">
-              <Link href={`/documents?matter_id=${matterId}`}>Documents</Link>
+              <Link href={`/documents?matter_id=${matterId}`}>Upload order</Link>
             </Button>
             <Button asChild size="sm" variant="outline">
               <Link href={`/tasks/new?matter_id=${matterId}`}>Create task</Link>
             </Button>
             <Button asChild variant="outline" size="sm">
               <Link href={`/matters/${matterId}`}>View matter</Link>
-            </Button>
-            <Button asChild variant="outline" size="sm">
-              <Link href="/matters/court-cases">All court cases</Link>
             </Button>
           </div>
         }

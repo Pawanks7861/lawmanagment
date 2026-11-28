@@ -50,15 +50,15 @@ export function DataTable<TData>({
   };
 
   return (
-    <div className={cn("rounded-lg border border-border bg-card", className)}>
+    <div className={cn("overflow-hidden rounded-lg border border-border bg-card shadow-none", className)}>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-border bg-warm-secondary/50">
+            <tr className="border-b border-border bg-warm-secondary/60">
               {columns.map((column, index) => (
                 <th
                   key={column.id ?? column.accessorKey ?? index}
-                  className="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-muted"
+                  className="h-11 px-4 text-left text-xs font-semibold uppercase tracking-wide text-muted"
                 >
                   {column.header}
                 </th>
@@ -91,7 +91,7 @@ export function DataTable<TData>({
                   {columns.map((column, colIndex) => (
                     <td
                       key={column.id ?? column.accessorKey ?? colIndex}
-                      className="px-4 py-3 text-body align-middle"
+                      className="h-12 px-4 py-2.5 align-middle text-body"
                     >
                       {column.cell
                         ? column.cell({ row: { original: row } })

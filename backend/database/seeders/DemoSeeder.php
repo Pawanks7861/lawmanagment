@@ -40,6 +40,12 @@ class DemoSeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->environment('production')) {
+            throw new \RuntimeException(
+                'DemoSeeder is blocked in production (APP_ENV=production). --force cannot bypass this guard.'
+            );
+        }
+
         $chamber = Chamber::create([
             'name' => 'Kumar & Associates',
             'slug' => 'kumar-associates',

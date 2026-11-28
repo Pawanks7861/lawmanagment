@@ -2,27 +2,25 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Seeder;
+use RuntimeException;
 
+/**
+ * @deprecated Use `php artisan platform:bootstrap-admin` instead.
+ * Hardcoded demo platform admin credentials are intentionally not created.
+ */
 class PlatformAdminSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::query()->firstOrCreate(
-            ['email' => 'admin@advocatesuite.test'],
-            [
-                'name' => 'Platform Admin',
-                'password' => 'Password@123',
-                'designation' => 'Platform Administrator',
-                'status' => 'active',
-                'is_platform_admin' => true,
-                'current_chamber_id' => null,
-            ],
-        );
-
-        if (! $admin->is_platform_admin) {
-            $admin->forceFill(['is_platform_admin' => true])->save();
+        if (app()->environment('production')) {
+            throw new RuntimeException(
+                'PlatformAdminSeeder is blocked in production. Use: php artisan platform:bootstrap-admin'
+            );
         }
+
+        $this->command?->warn(
+            'PlatformAdminSeeder no longer creates demo admins. Use: php artisan platform:bootstrap-admin'
+        );
     }
 }

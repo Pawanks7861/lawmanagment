@@ -1,8 +1,8 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useQueryClient } from "@tanstack/react-query";
 import { Scale } from "lucide-react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -16,6 +16,7 @@ import {
   isPlatformAdmin,
   platformAdminHome,
 } from "@/lib/auth/roles";
+import { sessionQueryKey } from "@/lib/auth/session";
 import { ApiError } from "@/lib/api/client";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,6 +38,7 @@ type LoginForm = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const router = useRouter();
+  const queryClient = useQueryClient();
   const [twoFactorStep, setTwoFactorStep] = useState(false);
   const [otpCode, setOtpCode] = useState("");
   const [recoveryCode, setRecoveryCode] = useState("");
@@ -55,24 +57,19 @@ export default function LoginPage() {
     },
   });
 
-  const completeSignIn = async (enrollmentRequired?: boolean) => {
+  const completeSignIn = async (_enrollmentRequired?: boolean) => {
     const me = await fetchMe();
-    if (enrollmentRequired) {
-      toast.warning(
-        "Your chamber requires two-factor authentication. Enable it in Settings → Security.",
-        { duration: 8000 }
-      );
-    } else {
-      toast.success("Welcome back");
-    }
+    // Replace stale null session cached by ChamberAuthGuard before login.
+    queryClient.setQueryData(sessionQueryKey, me);
+    await queryClient.invalidateQueries({ queryKey: sessionQueryKey });
+    toast.success("Welcome back");
     if (isPlatformAdmin(me.user)) {
-      router.push(platformAdminHome());
+      router.replace(platformAdminHome());
     } else if (isClientPortalUser(me.roles)) {
-      router.push(clientPortalHome());
+      router.replace(clientPortalHome());
     } else {
-      router.push("/dashboard");
+      router.replace("/dashboard");
     }
-    router.refresh();
   };
 
   const onSubmit = async (data: LoginForm) => {
@@ -93,7 +90,7 @@ export default function LoginPage() {
         toast.error(error.message);
         return;
       }
-      toast.error("Login failed. Is the API running on port 8000?");
+      toast.error("Login failed. Is the API running?");
     }
   };
 
@@ -136,11 +133,11 @@ export default function LoginPage() {
           <CardTitle className="font-serif text-xl">
             {twoFactorStep ? "Two-factor verification" : "Sign in to your chamber"}
           </CardTitle>
-          <CardDescription>
-            {twoFactorStep
-              ? "Authenticator app or single-use recovery code"
-              : "Secure SPA session via Laravel Sanctum"}
-          </CardDescription>
+          {twoFactorStep ? (
+            <CardDescription>
+              Authenticator app or single-use recovery code
+            </CardDescription>
+          ) : null}
         </CardHeader>
         <CardContent>
           {twoFactorStep ? (
@@ -200,7 +197,7 @@ export default function LoginPage() {
                   id="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="ravi@advocatesuite.test"
+                  placeholder="you@example.com"
                   {...register("email")}
                 />
                 {errors.email ? (
@@ -224,7 +221,7 @@ export default function LoginPage() {
               </Button>
             </form>
           )}
-          {!twoFactorStep ? (
+          {!twoFactorStep && process.env.NEXT_PUBLIC_SHOW_DEMO_CREDENTIALS === "true" ? (
             <p className="mt-6 rounded-lg bg-warm-secondary px-3 py-2 text-center text-xs text-muted">
               Demo: <span className="text-heading">ravi@advocatesuite.test</span> /{" "}
               <span className="text-heading">Password@123</span>
@@ -232,13 +229,6 @@ export default function LoginPage() {
           ) : null}
         </CardContent>
       </Card>
-
-      <p className="mt-6 text-xs text-muted">
-        <Link href="/dashboard" className="text-antique-gold hover:underline">
-          Continue to dashboard
-        </Link>{" "}
-        (requires sign-in)
-      </p>
     </div>
   );
 }

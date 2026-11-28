@@ -26,6 +26,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'must_change_password',
         'designation',
         'phone',
         'avatar_path',
@@ -52,6 +53,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'must_change_password' => 'boolean',
             'is_platform_admin' => 'boolean',
             'two_factor_confirmed_at' => 'datetime',
             'two_factor_locked_until' => 'datetime',

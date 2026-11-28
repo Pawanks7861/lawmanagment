@@ -13,14 +13,14 @@ import { QuickActions } from "@/components/dashboard/QuickActions";
 import { RecentActivities } from "@/components/dashboard/RecentActivities";
 import { StatCard, StatCardSkeleton } from "@/components/dashboard/StatCard";
 import { UpcomingHearings } from "@/components/dashboard/UpcomingHearings";
+import { AlertBanner } from "@/components/layout/AlertBanner";
 import { fetchDashboard } from "@/lib/api/dashboard";
 import { fetchCourtUpdatesAttention } from "@/lib/api/integrations";
 import { ApiError } from "@/lib/api/client";
 import { useSession } from "@/lib/auth/session";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import Link from "next/link";
+import { Card, CardContent } from "@/components/ui/card";
 import type { StatItem } from "@/types/dashboard";
 
 export default function DashboardPage() {
@@ -48,7 +48,7 @@ export default function DashboardPage() {
   }, [error, router]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5">
       {data?.source === "mock" ? (
         <Badge variant="secondary" className="text-[10px]">
           Showing sample data — API unavailable or partial
@@ -59,24 +59,12 @@ export default function DashboardPage() {
 
       {(courtUpdates?.data?.pending_count ?? 0) > 0 ||
       (courtUpdates?.data?.failed_syncs?.length ?? 0) > 0 ? (
-        <Card className="border-border bg-warm-secondary/30">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-base">Court Updates Requiring Attention</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-1 text-sm text-muted">
-            <p>
-              {courtUpdates?.data.pending_count ?? 0} change(s) awaiting review ·{" "}
-              {courtUpdates?.data.new_orders_pending ?? 0} new order(s) ·{" "}
-              {courtUpdates?.data.failed_syncs?.length ?? 0} failed sync(s)
-            </p>
-            <p className="text-xs">
-              Provider updates are not official confirmation. Review on the case Court Updates tab.{" "}
-              <Link href="/settings/integrations" className="text-antique-gold hover:underline">
-                Integration settings
-              </Link>
-            </p>
-          </CardContent>
-        </Card>
+        <AlertBanner tone="info" actionHref="/settings/integrations" actionLabel="Integration settings">
+          Court updates requiring attention: {courtUpdates?.data.pending_count ?? 0} pending
+          change(s), {courtUpdates?.data.new_orders_pending ?? 0} new order(s),{" "}
+          {courtUpdates?.data.failed_syncs?.length ?? 0} failed sync(s). Provider updates are not
+          official confirmation.
+        </AlertBanner>
       ) : null}
 
       <DashboardStats isLoading={isLoading} stats={data?.stats} />

@@ -58,7 +58,7 @@ class LoginController extends Controller
             ]);
         }
 
-        if ($this->twoFactor->isEnabled($user)) {
+        if ($this->twoFactor->systemEnabled() && $this->twoFactor->isEnabled($user)) {
             Auth::logout();
 
             if ($request->hasSession()) {
@@ -79,7 +79,8 @@ class LoginController extends Controller
 
         $payload = ['message' => 'Authenticated successfully.'];
 
-        if ($user->current_chamber_id !== null
+        if ($this->twoFactor->systemEnabled()
+            && $user->current_chamber_id !== null
             && $this->chamberSecurity->requireTwoFactor($user->current_chamber_id)
             && ! $this->twoFactor->isEnabled($user)) {
             $payload['two_factor_enrollment_required'] = true;

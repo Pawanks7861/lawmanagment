@@ -26,6 +26,12 @@ class FinanceDemoSeeder extends Seeder
 {
     public function run(): void
     {
+        if (app()->environment('production')) {
+            throw new \RuntimeException(
+                'FinanceDemoSeeder is blocked in production (APP_ENV=production). --force cannot bypass this guard.'
+            );
+        }
+
         $chamber = Chamber::query()->where('slug', 'kumar-associates')->first();
         if (! $chamber) {
             return;
