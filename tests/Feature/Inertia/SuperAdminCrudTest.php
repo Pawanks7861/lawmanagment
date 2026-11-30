@@ -16,7 +16,7 @@ class SuperAdminCrudTest extends TestCase
     {
         $this->seed(ProductionSeeder::class);
 
-        $admin = User::query()->where('email', 'admin@advocatesuite.local')->firstOrFail();
+        $admin = User::query()->where('email', 'adminlaw@buildify360.com')->firstOrFail();
         $this->assertTrue((bool) $admin->is_platform_admin);
         $this->assertTrue($admin->can('create', Client::class));
 
@@ -48,7 +48,7 @@ class SuperAdminCrudTest extends TestCase
     public function test_super_admin_can_view_client_show_page(): void
     {
         $this->seed(ProductionSeeder::class);
-        $admin = User::query()->where('email', 'admin@advocatesuite.local')->firstOrFail();
+        $admin = User::query()->where('email', 'adminlaw@buildify360.com')->firstOrFail();
 
         $this->actingAs($admin)
             ->post('/clients', [
@@ -69,7 +69,7 @@ class SuperAdminCrudTest extends TestCase
     public function test_super_admin_can_open_all_module_indexes(): void
     {
         $this->seed(ProductionSeeder::class);
-        $admin = User::query()->where('email', 'admin@advocatesuite.local')->firstOrFail();
+        $admin = User::query()->where('email', 'adminlaw@buildify360.com')->firstOrFail();
 
         foreach ([
             '/clients',

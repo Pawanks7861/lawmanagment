@@ -22,13 +22,13 @@ class LoginDashboardTest extends TestCase
         $this->seed(\Database\Seeders\ProductionSeeder::class);
         $this->seed(\Database\Seeders\LocalChamberOwnerSeeder::class);
 
-        $user = User::query()->where('email', 'admin@advocatesuite.local')->firstOrFail();
+        $user = User::query()->where('email', 'adminlaw@buildify360.com')->firstOrFail();
 
         $this->assertNotNull($user->current_chamber_id);
 
         $this->post('/login', [
-            'email' => 'admin@advocatesuite.local',
-            'password' => 'Password@123',
+            'email' => 'adminlaw@buildify360.com',
+            'password' => 'AdminLaw@123',
         ])->assertRedirect('/dashboard');
 
         $this->actingAs($user)

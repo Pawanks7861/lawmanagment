@@ -36,7 +36,7 @@ class ProductionSeederTest extends TestCase
         $this->assertSame(0, Invoice::query()->count());
         $this->assertSame(0, Payment::query()->count());
 
-        $owner = User::query()->where('email', 'admin@advocatesuite.local')->first();
+        $owner = User::query()->where('email', 'adminlaw@buildify360.com')->first();
         $this->assertNotNull($owner);
         $this->assertNotNull($owner->current_chamber_id);
         $this->assertTrue($owner->hasRole('chamber_owner'));
@@ -78,7 +78,7 @@ class ProductionSeederTest extends TestCase
         $this->assertSame(1, Chamber::query()->count());
         $this->assertTrue(Role::query()->where('name', 'chamber_owner')->exists());
         $this->assertTrue(
-            User::query()->where('email', 'admin@advocatesuite.local')->exists()
+            User::query()->where('email', 'adminlaw@buildify360.com')->exists()
         );
 
         putenv('SEED_DEMO');

@@ -19,8 +19,8 @@ class ChamberOwnerSeeder extends Seeder
 {
     public function run(): void
     {
-        $email = (string) env('SEED_OWNER_EMAIL', 'admin@advocatesuite.local');
-        $password = (string) env('SEED_OWNER_PASSWORD', 'Password@123');
+        $email = (string) env('SEED_OWNER_EMAIL', 'adminlaw@buildify360.com');
+        $password = (string) env('SEED_OWNER_PASSWORD', 'AdminLaw@123');
         $name = (string) env('SEED_OWNER_NAME', 'Super Admin');
         $chamberName = (string) env('SEED_CHAMBER_NAME', 'Default Chamber');
         $slug = (string) env('SEED_CHAMBER_SLUG', Str::slug($chamberName) ?: 'default-chamber');
