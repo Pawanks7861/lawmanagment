@@ -1,11 +1,26 @@
-# cPanel Option B — DEPRECATED
+# cPanel — developed Next UI + Laravel API
 
-**Do not use Option B for new deploys.**
+Your developed frontend is Next.js in `frontend/`. On cPanel that means:
 
-Advocate Suite now runs as a **single-URL Inertia app** on the main domain:
+| Host | Folder / runtime |
+|------|------------------|
+| `priya.buildify360.com` | Laravel → `public/` |
+| `app.priya.buildify360.com` | Node → `frontend/` + `server.js` |
 
-`https://priya.buildify360.com/login`
+Login: **https://app.priya.buildify360.com/login**
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) and [ARCHITECTURE.md](ARCHITECTURE.md).
+### Laravel `.env`
+```env
+APP_URL=https://priya.buildify360.com
+FRONTEND_URL=https://app.priya.buildify360.com
+SESSION_DOMAIN=.priya.buildify360.com
+SANCTUM_STATEFUL_DOMAINS=app.priya.buildify360.com,priya.buildify360.com
+```
 
-Option B (Next on `app.` subdomain + Laravel API) required two URLs and a Node app. That path is retired.
+### Node app
+- Application root: `.../frontend`
+- Startup file: `server.js`
+- Env: `NEXT_PUBLIC_API_URL=https://priya.buildify360.com`
+- `npm ci && npm run build` then Restart
+
+Do not use the Inertia shell on the apex domain as your product UI.

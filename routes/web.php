@@ -19,6 +19,14 @@ use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
+    $frontend = rtrim((string) config('app.frontend_url'), '/');
+    $appUrl = rtrim((string) config('app.url'), '/');
+
+    // Primary product UI is the developed Next.js app in frontend/.
+    if ($frontend !== '' && $frontend !== $appUrl) {
+        return redirect()->away($frontend.'/login');
+    }
+
     return auth()->check()
         ? redirect()->route('dashboard')
         : redirect()->route('login');

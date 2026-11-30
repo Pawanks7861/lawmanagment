@@ -1,41 +1,27 @@
 # Architecture — Advocate Suite
 
-## Single URL (tiwanaerp-style)
-
-One origin serves the whole product:
+## Product UI (what you developed)
 
 ```
-Browser → https://priya.buildify360.com
-              │
-              ├── Inertia Vue pages (resources/js/Pages)
-              ├── Session login (/login)
-              └── /api/v1 (optional integrations)
-              │
+Browser → Next.js frontend/ (:3000 or app. subdomain)
+              │  Sanctum cookies
               ▼
-           MySQL
+         Laravel /api/v1  (APP_URL)
 ```
 
-There is **no second live URL** for the UI. `FRONTEND_URL` must equal `APP_URL`.
+The screens under `frontend/src/app` are the product UI from project start.
 
-## Stack
+`resources/js` Inertia pages are a **fallback shell only**, not the developed product.
 
-| Layer | Technology |
-|-------|------------|
-| UI | Laravel + Inertia.js + Vue 3 + Vite |
-| Auth | Laravel session |
-| API | `/api/v1` kept for integrations |
-| Data | MySQL, Spatie Permission |
+## Live
 
-## `frontend/` folder
+- API: `https://priya.buildify360.com` (Laravel `public/`)
+- UI: `https://app.priya.buildify360.com` (Node → `frontend/`)  
+  See `docs/CPANEL_OPTION_B.md`
 
-The historical Next.js app under `frontend/` is **reference only** (screen designs / flows to port). It is **not** required to run local or live. Live uses Inertia only.
+## Auth
 
-## Auth flow
-
-1. `GET /login` → Inertia login  
-2. `POST /login` → session  
-3. `GET /dashboard` → chamber shell  
-
-## Deploy
-
-Document root → `public/`. Build assets: `npm run build` at repo root. No Node process at runtime.
+1. Open Next `/login`
+2. `GET {API}/sanctum/csrf-cookie`
+3. `POST /api/v1/auth/login`
+4. Chamber dashboard in Next
