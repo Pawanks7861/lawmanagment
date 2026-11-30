@@ -9,9 +9,9 @@ Browser → Next.js resources/frontend/ (:3000 or app. subdomain)
          Laravel /api/v1  (APP_URL)
 ```
 
-The screens under `resources/frontend/src/app` are the product UI from project start.
+The screens under `resources/frontend/src/app` are the **only** product UI.
 
-`resources/js` Inertia pages are a **fallback shell only**, not the developed product.
+Laravel `routes/web.php` only redirects browsers to `FRONTEND_URL`. There is no Inertia/Vue UI.
 
 ## Live
 

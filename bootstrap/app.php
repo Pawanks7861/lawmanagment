@@ -5,8 +5,8 @@ use App\Http\Middleware\EnsureChamberAccess;
 use App\Http\Middleware\EnsureClientPortalUser;
 use App\Http\Middleware\EnsurePlatformAdmin;
 use App\Http\Middleware\EnsureUserIsActive;
-use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\SecurityHeaders;
+use App\Support\FrontendUrl;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -22,9 +22,6 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->statefulApi();
         $middleware->append(SecurityHeaders::class);
-        $middleware->web(append: [
-            HandleInertiaRequests::class,
-        ]);
 
         $middleware->alias([
             'chamber' => EnsureChamberAccess::class,
@@ -33,8 +30,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'user.active' => EnsureUserIsActive::class,
         ]);
 
-        $middleware->redirectGuestsTo('/login');
-        $middleware->redirectUsersTo('/dashboard');
+        $middleware->redirectGuestsTo(fn () => FrontendUrl::login());
+        $middleware->redirectUsersTo(fn () => FrontendUrl::dashboard());
     })
     ->withExceptions(function (Exceptions $exceptions) {
         $exceptions->render(function (InvalidStateTransitionException $e, $request) {

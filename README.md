@@ -1,6 +1,9 @@
 # Advocate Suite
 
-Laravel API + developed **Next.js** UI (under `resources/frontend/`).
+**Only UI:** Next.js in `resources/frontend/`  
+**Backend:** Laravel API + Sanctum (`APP_URL`)
+
+Laravel no longer serves an Inertia/Vue UI. Visiting `APP_URL` redirects to `FRONTEND_URL`.
 
 ## Project layout
 
@@ -11,32 +14,32 @@ public/  resources/  routes/  storage/  tests/
 
 | Path | Role |
 |------|------|
-| `resources/frontend/` | Product UI (Next.js) — use this |
-| `resources/js/` | Inertia shell only (not the product UI) |
-| `docs/` | Architecture, cPanel Option B, deploy notes |
+| `resources/frontend/` | **Product UI** (Next.js) |
+| `routes/api.php` | JSON API |
+| `routes/web.php` | Redirects browser traffic to Next |
 
 ## Environment
 
-Copy `.env.example` → `.env` (already shaped for local WAMP):
+```env
+APP_URL=http://localhost:8000
+FRONTEND_URL=http://localhost:3000
+```
 
-- `APP_URL=http://127.0.0.1:8000`
-- `FRONTEND_URL=http://localhost:3000`
-- `DB_DATABASE=advocate_suite`
-- Session/cache: `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`
-
-Next API base (`resources/frontend/.env.local`):
+`resources/frontend/.env.local`:
 
 ```env
-NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+NEXT_PUBLIC_API_URL=http://localhost:8000
 ```
+
+Use the same hostname (`localhost` or `127.0.0.1`) for both — mixing them causes CSRF errors.
 
 ## Run locally
 
 ```powershell
-# Terminal 1 — Laravel API
-php artisan serve --host=127.0.0.1 --port=8000
+# Terminal 1 — API
+php artisan serve --host=localhost --port=8000
 
-# Terminal 2 — developed UI
+# Terminal 2 — UI
 cd resources/frontend
 npm install
 npm run dev
@@ -47,9 +50,7 @@ Or from repo root: `npm run frontend:dev`
 | Service | URL |
 |---------|-----|
 | **UI (login here)** | http://localhost:3000/login |
-| Laravel API | http://127.0.0.1:8000 |
-
-Do **not** use `http://127.0.0.1:8000/dashboard` for day-to-day work — that Inertia shell is not the developed frontend.
+| Laravel API | http://localhost:8000 |
 
 | Email | Password |
 |-------|----------|
@@ -57,6 +58,5 @@ Do **not** use `http://127.0.0.1:8000/dashboard` for day-to-day work — that In
 
 ## Live
 
-Deploy Laravel on the main domain and Next on `app.` (Node root = `resources/frontend`, startup = `server.js`).
-
-See `docs/CPANEL_OPTION_B.md` and `docs/LIVE_FULL_UI.md`.
+Laravel on the main domain; Next on `app.` (Node root = `resources/frontend`, startup = `server.js`).  
+See `docs/CPANEL_OPTION_B.md`.
