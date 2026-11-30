@@ -1,35 +1,62 @@
 # Advocate Suite
 
-## Use the UI you developed
+Laravel API + developed **Next.js** UI (under `resources/frontend/`).
 
-The product UI is **Next.js** under **`resources/frontend/`**.
+## Project layout
 
-| Service | URL |
-|---------|-----|
-| **Your UI (login here)** | http://localhost:3000/login |
-| Laravel API | http://127.0.0.1:8010 |
+```
+app/  bootstrap/  config/  database/  docs/  lang/
+public/  resources/  routes/  storage/  tests/
+```
 
-Do **not** use `http://127.0.0.1:8010/dashboard` — that is only a temporary Inertia shell, not your developed frontend.
+| Path | Role |
+|------|------|
+| `resources/frontend/` | Product UI (Next.js) — use this |
+| `resources/js/` | Inertia shell only (not the product UI) |
+| `docs/` | Architecture, cPanel Option B, deploy notes |
+
+## Environment
+
+Copy `.env.example` → `.env` (already shaped for local WAMP):
+
+- `APP_URL=http://127.0.0.1:8000`
+- `FRONTEND_URL=http://localhost:3000`
+- `DB_DATABASE=advocate_suite`
+- Session/cache: `SESSION_DRIVER=file`, `CACHE_STORE=file`, `QUEUE_CONNECTION=sync`
+
+Next API base (`resources/frontend/.env.local`):
+
+```env
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+```
 
 ## Run locally
 
 ```powershell
-# Terminal 1 — API
-C:\wamp64\bin\php\php8.3.6\php.exe artisan serve --host=127.0.0.1 --port=8010
+# Terminal 1 — Laravel API
+php artisan serve --host=127.0.0.1 --port=8000
 
-# Terminal 2 — your developed UI
+# Terminal 2 — developed UI
 cd resources/frontend
 npm install
 npm run dev
 ```
 
-Open **http://localhost:3000/login**
+Or from repo root: `npm run frontend:dev`
+
+| Service | URL |
+|---------|-----|
+| **UI (login here)** | http://localhost:3000/login |
+| Laravel API | http://127.0.0.1:8000 |
+
+Do **not** use `http://127.0.0.1:8000/dashboard` for day-to-day work — that Inertia shell is not the developed frontend.
 
 | Email | Password |
 |-------|----------|
 | `admin@advocatesuite.local` | `Password@123` |
 
-## Live (same developed UI)
+## Live
 
-cPanel needs Laravel on the main domain + Next on a subdomain (or reverse proxy) — see `docs/CPANEL_OPTION_B.md`.
-The Inertia pages under `resources/js` are **not** a replacement for your Next UI.
+Deploy Laravel on the main domain and Next on `app.` (Node root = `resources/frontend`, startup = `server.js`).
+
+See `docs/CPANEL_OPTION_B.md` and `docs/LIVE_FULL_UI.md`.
