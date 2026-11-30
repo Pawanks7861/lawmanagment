@@ -26,6 +26,7 @@ const columns = [
             :columns="columns"
             :create-href="route('matters.create')"
             create-label="Add matter"
+            show-route="matters.show"
             destroy-route="matters.destroy"
         />
     </AppLayout>

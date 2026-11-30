@@ -28,6 +28,7 @@ const columns = [
             :columns="columns"
             :create-href="route('clients.create')"
             create-label="Add client"
+            show-route="clients.show"
             destroy-route="clients.destroy"
         />
     </AppLayout>

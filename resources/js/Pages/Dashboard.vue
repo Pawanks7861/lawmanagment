@@ -1,6 +1,6 @@
 <script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
 const props = defineProps({
@@ -10,14 +10,21 @@ const props = defineProps({
 });
 
 const cards = computed(() => [
-    { label: 'Clients', value: props.counts.clients },
-    { label: 'Matters', value: props.counts.matters },
-    { label: 'Open matters', value: props.counts.open_matters },
-    { label: 'Upcoming hearings', value: props.counts.upcoming_hearings },
-    { label: 'Pending tasks', value: props.counts.pending_tasks },
-    { label: 'Documents', value: props.counts.documents },
-    { label: 'Invoices', value: props.counts.invoices },
+    { label: 'Clients', value: props.counts.clients, href: 'clients.index' },
+    { label: 'Matters', value: props.counts.matters, href: 'matters.index' },
+    { label: 'Open matters', value: props.counts.open_matters, href: 'matters.index' },
+    { label: 'Upcoming hearings', value: props.counts.upcoming_hearings, href: 'hearings.index' },
+    { label: 'Pending tasks', value: props.counts.pending_tasks, href: 'tasks.index' },
+    { label: 'Documents', value: props.counts.documents, href: 'documents.index' },
+    { label: 'Invoices', value: props.counts.invoices, href: 'fees.invoices' },
 ]);
+
+const actions = [
+    { label: 'Add client', route: 'clients.create' },
+    { label: 'Add matter', route: 'matters.create' },
+    { label: 'Schedule hearing', route: 'hearings.create' },
+    { label: 'Add task', route: 'tasks.create' },
+];
 
 const formatWhen = (iso) => {
     if (!iso) return '—';
@@ -45,24 +52,38 @@ const formatWhen = (iso) => {
                     Welcome{{ userName ? `, ${userName}` : '' }}
                 </h1>
                 <p class="mt-1 text-sm text-muted">
-                    Chamber overview. Use the sidebar for matters, hearings, diary, fees, team,
-                    reports, and settings.
+                    Single-URL chamber workspace. Manage clients, matters, hearings, fees, and team from one site.
                 </p>
             </div>
 
+            <div class="flex flex-wrap gap-2">
+                <Link
+                    v-for="action in actions"
+                    :key="action.route"
+                    :href="route(action.route)"
+                    class="rounded-lg bg-antique-gold px-3 py-2 text-xs font-semibold text-white hover:opacity-90"
+                >
+                    {{ action.label }}
+                </Link>
+            </div>
+
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div
+                <Link
                     v-for="card in cards"
                     :key="card.label"
-                    class="rounded-xl border border-border bg-card p-4 shadow-sm"
+                    :href="route(card.href)"
+                    class="rounded-xl border border-border bg-card p-4 shadow-sm transition hover:border-antique-gold/40"
                 >
                     <p class="text-xs uppercase tracking-wide text-muted">{{ card.label }}</p>
                     <p class="mt-2 font-serif text-2xl font-semibold text-heading">{{ card.value }}</p>
-                </div>
+                </Link>
             </div>
 
             <section class="rounded-xl border border-border bg-card p-4 shadow-sm">
-                <h2 class="font-serif text-lg font-semibold text-heading">Upcoming hearings</h2>
+                <div class="flex items-center justify-between gap-3">
+                    <h2 class="font-serif text-lg font-semibold text-heading">Upcoming hearings</h2>
+                    <Link :href="route('hearings.diary')" class="text-xs font-medium text-muted underline">Court diary</Link>
+                </div>
                 <p v-if="!upcomingHearings.length" class="mt-3 text-sm text-muted">
                     No upcoming hearings yet.
                 </p>

@@ -1,38 +1,41 @@
 # Architecture — Advocate Suite
 
-## What we keep
+## Single URL (tiwanaerp-style)
 
-Everything you developed stays:
-
-- Laravel domain / services / policies / `/api/v1`
-- Database, seeders, permissions, Super Admin
-- The full chamber product UI in `frontend/` (Next.js) — **not thrown away**
-
-## How the UI is served (today)
-
-| Layer | Role |
-|-------|------|
-| `frontend/` | **Your developed product UI** (all screens you built) |
-| Laravel `:8010` / live domain | API + session + optional Inertia shell |
-| Goal | Port those same screens into Inertia Vue under `resources/js/Pages` (tiwanaerp-style **delivery**), without dropping features |
+One origin serves the whole product:
 
 ```
-Browser → frontend (:3000)  →  Laravel /api/v1  (Sanctum)
+Browser → https://priya.buildify360.com
+              │
+              ├── Inertia Vue pages (resources/js/Pages)
+              ├── Session login (/login)
+              └── /api/v1 (optional integrations)
+              │
+              ▼
+           MySQL
 ```
 
-Changing “the frontend” means **moving** the Next screens into Inertia over time — not deleting the product and leaving empty lists.
+There is **no second live URL** for the UI. `FRONTEND_URL` must equal `APP_URL`.
 
-## Target (tiwanaerp delivery)
+## Stack
 
-Same product, one origin:
+| Layer | Technology |
+|-------|------------|
+| UI | Laravel + Inertia.js + Vue 3 + Vite |
+| Auth | Laravel session |
+| API | `/api/v1` kept for integrations |
+| Data | MySQL, Spatie Permission |
 
-```
-Browser → Laravel Inertia Pages (ported from frontend/)
-```
+## `frontend/` folder
 
-Until that port is complete, `frontend/` remains the full UI you developed.
+The historical Next.js app under `frontend/` is **reference only** (screen designs / flows to port). It is **not** required to run local or live. Live uses Inertia only.
 
-## Auth
+## Auth flow
 
-- Full UI: `http://localhost:3000/login` → Sanctum → `/api/v1`
-- Shell fallback: `http://localhost:8010/login` → Laravel session
+1. `GET /login` → Inertia login  
+2. `POST /login` → session  
+3. `GET /dashboard` → chamber shell  
+
+## Deploy
+
+Document root → `public/`. Build assets: `npm run build` at repo root. No Node process at runtime.

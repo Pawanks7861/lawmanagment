@@ -29,6 +29,26 @@ class MattersController extends Controller
         ]);
     }
 
+    public function show(Matter $matter): Response
+    {
+        $this->authorize('view', $matter);
+
+        $matter->load(['client:id,name,client_number']);
+
+        return Inertia::render('Matters/Show', [
+            'matter' => [
+                'id' => $matter->id,
+                'title' => $matter->title,
+                'matter_number' => $matter->matter_number,
+                'status' => $matter->status,
+                'priority' => $matter->priority,
+                'description' => $matter->description,
+                'client' => $matter->client,
+                'created_at' => $matter->created_at,
+            ],
+        ]);
+    }
+
     public function create(): Response
     {
         $this->authorize('create', Matter::class);

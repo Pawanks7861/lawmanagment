@@ -1,5 +1,6 @@
 <script setup>
 import { Link, router } from '@inertiajs/vue3';
+import { computed } from 'vue';
 
 const props = defineProps({
     title: { type: String, required: true },
@@ -10,7 +11,10 @@ const props = defineProps({
     createHref: { type: String, default: '' },
     createLabel: { type: String, default: 'Add' },
     destroyRoute: { type: String, default: '' },
+    showRoute: { type: String, default: '' },
 });
+
+const hasActions = computed(() => Boolean(props.destroyRoute || props.showRoute));
 
 const destroyRow = (row) => {
     if (!props.destroyRoute || !row?.id) return;
@@ -44,7 +48,7 @@ const destroyRow = (row) => {
                             <th v-for="col in columns" :key="col.key" class="px-4 py-3 font-medium">
                                 {{ col.label }}
                             </th>
-                            <th v-if="destroyRoute" class="px-4 py-3 font-medium">Actions</th>
+                            <th v-if="hasActions" class="px-4 py-3 font-medium">Actions</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-border">
@@ -54,8 +58,16 @@ const destroyRow = (row) => {
                                     {{ col.format ? col.format(row) : row[col.key] ?? '—' }}
                                 </slot>
                             </td>
-                            <td v-if="destroyRoute" class="px-4 py-3">
+                            <td v-if="hasActions" class="space-x-3 px-4 py-3">
+                                <Link
+                                    v-if="showRoute && row.id"
+                                    :href="route(showRoute, row.id)"
+                                    class="text-xs font-medium text-heading underline"
+                                >
+                                    View
+                                </Link>
                                 <button
+                                    v-if="destroyRoute"
                                     type="button"
                                     class="text-xs font-medium text-red-600 hover:underline"
                                     @click="destroyRow(row)"

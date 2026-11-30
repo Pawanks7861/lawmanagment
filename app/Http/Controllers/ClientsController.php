@@ -28,6 +28,31 @@ class ClientsController extends Controller
         ]);
     }
 
+    public function show(Client $client): Response
+    {
+        $this->authorize('view', $client);
+
+        $client->loadCount('matters');
+
+        return Inertia::render('Clients/Show', [
+            'client' => [
+                'id' => $client->id,
+                'name' => $client->name,
+                'client_number' => $client->client_number,
+                'client_type' => $client->client_type,
+                'contact_person' => $client->contact_person,
+                'mobile' => $client->mobile,
+                'email' => $client->email,
+                'city' => $client->city,
+                'state' => $client->state,
+                'notes' => $client->notes,
+                'onboarding_status' => $client->onboarding_status,
+                'matters_count' => $client->matters_count,
+                'created_at' => $client->created_at,
+            ],
+        ]);
+    }
+
     public function create(): Response
     {
         $this->authorize('create', Client::class);

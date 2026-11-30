@@ -19,14 +19,6 @@ use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $frontend = rtrim((string) config('app.frontend_url'), '/');
-    $appUrl = rtrim((string) config('app.url'), '/');
-
-    // Developed product UI lives in frontend/ (Next). Keep it until screens are ported to Inertia.
-    if ($frontend !== '' && $frontend !== $appUrl) {
-        return redirect()->away($frontend.'/login');
-    }
-
     return auth()->check()
         ? redirect()->route('dashboard')
         : redirect()->route('login');
@@ -46,11 +38,13 @@ Route::middleware(['auth', 'user.active'])->group(function () {
         Route::get('/clients', [ClientsController::class, 'index'])->name('clients.index');
         Route::get('/clients/create', [ClientsController::class, 'create'])->name('clients.create');
         Route::post('/clients', [ClientsController::class, 'store'])->name('clients.store');
+        Route::get('/clients/{client}', [ClientsController::class, 'show'])->name('clients.show');
         Route::delete('/clients/{client}', [ClientsController::class, 'destroy'])->name('clients.destroy');
 
         Route::get('/matters', [MattersController::class, 'index'])->name('matters.index');
         Route::get('/matters/create', [MattersController::class, 'create'])->name('matters.create');
         Route::post('/matters', [MattersController::class, 'store'])->name('matters.store');
+        Route::get('/matters/{matter}', [MattersController::class, 'show'])->name('matters.show');
         Route::delete('/matters/{matter}', [MattersController::class, 'destroy'])->name('matters.destroy');
 
         Route::get('/court-cases', [CourtCasesController::class, 'index'])->name('court-cases.index');

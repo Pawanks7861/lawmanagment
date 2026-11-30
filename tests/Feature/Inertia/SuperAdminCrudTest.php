@@ -45,6 +45,27 @@ class SuperAdminCrudTest extends TestCase
         $this->assertSoftDeleted($client);
     }
 
+    public function test_super_admin_can_view_client_show_page(): void
+    {
+        $this->seed(ProductionSeeder::class);
+        $admin = User::query()->where('email', 'admin@advocatesuite.local')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->post('/clients', [
+                'client_type' => 'individual',
+                'name' => 'Show Client',
+                'mobile' => '9000000000',
+            ])
+            ->assertRedirect('/clients');
+
+        $client = Client::query()->where('name', 'Show Client')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get('/clients/'.$client->id)
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page->component('Clients/Show'));
+    }
+
     public function test_super_admin_can_open_all_module_indexes(): void
     {
         $this->seed(ProductionSeeder::class);
