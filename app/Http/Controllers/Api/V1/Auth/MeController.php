@@ -15,6 +15,27 @@ class MeController extends Controller
     {
         $user = $request->user()->load('currentChamber');
 
+        /** @var list<string> $roleNames */
+        $roleNames = $user->getRoleNames()->values()->all();
+
+        $chamberRoleNames = [
+            'chamber_owner',
+            'advocate',
+            'junior_advocate',
+            'clerk',
+            'accounts',
+        ];
+
+        $hasChamberRole = count(array_intersect($roleNames, $chamberRoleNames)) > 0;
+        $hasActiveMembership = $user->chamberMemberships()
+            ->where('status', 'active')
+            ->exists();
+
+        // Dual-hat / chamber landing signal for the Next.js homePathForUser().
+        $hasChamberWorkspace = $user->current_chamber_id !== null
+            || $hasActiveMembership
+            || $hasChamberRole;
+
         return response()->json([
             'user' => [
                 'id' => $user->id,
@@ -23,15 +44,16 @@ class MeController extends Controller
                 'designation' => $user->designation,
                 'phone' => $user->phone,
                 'avatar_path' => $user->avatar_path,
-                'is_platform_admin' => $user->is_platform_admin,
+                'is_platform_admin' => (bool) $user->is_platform_admin,
                 'must_change_password' => (bool) $user->must_change_password,
                 'current_chamber_id' => $user->current_chamber_id,
                 'status' => $user->status,
                 'two_factor_enabled' => $this->twoFactor->isEnabled($user),
                 'two_factor_enrollment' => $user->enrollmentPhase()->value,
             ],
-            'roles' => $user->getRoleNames(),
-            'permissions' => $user->getAllPermissions()->pluck('name'),
+            'roles' => $roleNames,
+            'permissions' => $user->getAllPermissions()->pluck('name')->values()->all(),
+            'has_chamber_workspace' => $hasChamberWorkspace,
             'current_chamber' => $user->currentChamber,
         ]);
     }

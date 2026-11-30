@@ -10,12 +10,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { fetchMe, login } from "@/lib/api/auth";
 import { challengeTwoFactor } from "@/lib/api/two-factor";
-import {
-  clientPortalHome,
-  isClientPortalUser,
-  isPlatformAdmin,
-  platformAdminHome,
-} from "@/lib/auth/roles";
+import { homePathForUser } from "@/lib/auth/roles";
 import { sessionQueryKey } from "@/lib/auth/session";
 import { ApiError } from "@/lib/api/client";
 import { Button } from "@/components/ui/button";
@@ -57,19 +52,14 @@ export default function LoginPage() {
     },
   });
 
-  const completeSignIn = async (_enrollmentRequired?: boolean) => {
+  const completeSignIn = async () => {
     const me = await fetchMe();
-    // Replace stale null session cached by ChamberAuthGuard before login.
+    const destination = homePathForUser(me);
+    // Seed session cache before navigate; invalidate after so refetch cannot race the redirect.
     queryClient.setQueryData(sessionQueryKey, me);
-    await queryClient.invalidateQueries({ queryKey: sessionQueryKey });
     toast.success("Welcome back");
-    if (isPlatformAdmin(me.user)) {
-      router.replace(platformAdminHome());
-    } else if (isClientPortalUser(me.roles)) {
-      router.replace(clientPortalHome());
-    } else {
-      router.replace("/dashboard");
-    }
+    router.replace(destination);
+    void queryClient.invalidateQueries({ queryKey: sessionQueryKey });
   };
 
   const onSubmit = async (data: LoginForm) => {
@@ -80,7 +70,7 @@ export default function LoginPage() {
         toast.message("Enter your authenticator or recovery code.");
         return;
       }
-      await completeSignIn(result.two_factor_enrollment_required);
+      await completeSignIn();
     } catch (error) {
       if (error instanceof ApiError && error.errors?.email) {
         toast.error(error.errors.email[0]);

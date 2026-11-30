@@ -21,5 +21,7 @@ export interface AuthMeResponse {
   user: ChamberUser;
   roles: string[];
   permissions: string[];
+  /** Backend-computed: active membership, chamber id, or chamber Spatie role. */
+  has_chamber_workspace?: boolean;
   current_chamber: Record<string, unknown> | null;
 }
