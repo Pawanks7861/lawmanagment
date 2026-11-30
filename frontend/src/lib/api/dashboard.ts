@@ -3,39 +3,63 @@ import type {
   DashboardApiResponse,
   DashboardViewModel,
 } from "@/types/dashboard";
-import { getMockDashboardViewModel } from "@/lib/dashboard/mock";
+
+function emptyDashboard(chamberId = 0): DashboardViewModel {
+  return {
+    chamberId,
+    source: "api",
+    counts: {
+      clients: 0,
+      matters: 0,
+      open_matters: 0,
+      upcoming_hearings: 0,
+      pending_tasks: 0,
+      documents: 0,
+      invoices: 0,
+      fee_entries_total: 0,
+    },
+    stats: [
+      { key: "clients", label: "Total Clients", value: 0, change: "—", trend: "neutral" },
+      { key: "matters", label: "Active Matters", value: 0, change: "—", trend: "neutral" },
+      { key: "hearings", label: "Upcoming Hearings", value: 0, change: "—", trend: "neutral" },
+      { key: "tasks", label: "Pending Tasks", value: 0, change: "Clear", trend: "up" },
+      {
+        key: "fees",
+        label: "Fees Collected",
+        value: formatCurrency(0),
+        change: "YTD",
+        trend: "neutral",
+        isCurrency: true,
+      },
+    ],
+    hearings: [],
+    activities: [],
+    caseStatus: [],
+    feesSummary: [],
+    calendarMarks: [],
+  };
+}
 
 export async function fetchDashboard(): Promise<DashboardViewModel> {
-  const mock = getMockDashboardViewModel();
-
   try {
     const data = await apiClient<DashboardApiResponse>("/api/v1/dashboard");
     return {
       chamberId: data.chamber_id,
       counts: data.counts,
       stats: buildStats(data),
-      hearings: data.upcoming_hearings?.length
-        ? data.upcoming_hearings
-        : mock.hearings,
-      activities: data.recent_activities?.length
-        ? data.recent_activities
-        : mock.activities,
-      caseStatus: data.case_status_overview?.length
-        ? data.case_status_overview
-        : mock.caseStatus,
-      feesSummary: data.fees_summary?.length
-        ? data.fees_summary
-        : mock.feesSummary,
-      calendarMarks: data.calendar_marks?.length
-        ? data.calendar_marks
-        : mock.calendarMarks,
+      hearings: data.upcoming_hearings ?? [],
+      activities: data.recent_activities ?? [],
+      caseStatus: data.case_status_overview ?? [],
+      feesSummary: data.fees_summary ?? [],
+      calendarMarks: data.calendar_marks ?? [],
       source: "api",
     };
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       throw error;
     }
-    return { ...mock, source: "mock" };
+    // No sample/demo numbers when the API is down or empty.
+    return emptyDashboard();
   }
 }
 
@@ -46,15 +70,15 @@ function buildStats(data: DashboardApiResponse) {
       key: "clients",
       label: "Total Clients",
       value: counts.clients,
-      change: "+12%",
-      trend: "up" as const,
+      change: "—",
+      trend: "neutral" as const,
     },
     {
       key: "matters",
       label: "Active Matters",
       value: counts.open_matters,
-      change: "+3",
-      trend: "up" as const,
+      change: "—",
+      trend: "neutral" as const,
     },
     {
       key: "hearings",
@@ -75,7 +99,7 @@ function buildStats(data: DashboardApiResponse) {
       label: "Fees Collected",
       value: formatCurrency(counts.fee_entries_total),
       change: "YTD",
-      trend: "up" as const,
+      trend: "neutral" as const,
       isCurrency: true,
     },
   ];
