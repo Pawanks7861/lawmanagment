@@ -1,38 +1,23 @@
-# Why live main URL shows the wrong UI
+# Why live shows the wrong UI or Node crashes
 
-`https://priya.buildify360.com/dashboard` is the **Laravel Inertia shell**.
+## Wrong screens on the main domain
 
-Your developed product UI is **Next.js** in `resources/frontend/`. It is **not** what cPanel serves from `public/` until you deploy Node.
+`https://priya.buildify360.com` is Laravel only. The product UI is Next.js under `resources/frontend/`.
 
-## Fix (Option B)
+Use Option B: Next on `app.` + Laravel `FRONTEND_URL` pointing at it. See `docs/CPANEL_OPTION_B.md`.
 
-### 1. Deploy Next on subdomain
-- Create `app.priya.buildify360.com`
-- cPanel → Setup Node.js App → root = `.../resources/frontend`, startup = `server.js`
-- Env: `NEXT_PUBLIC_API_URL=https://priya.buildify360.com`
-- `npm ci && npm run build` → Restart Node app
-- Confirm: `https://app.priya.buildify360.com/login`
+## Node crash: missing prerender-manifest.json
 
-### 2. Point Laravel at that UI
-In live `.env` on the **main** domain:
-
-```env
-APP_URL=https://priya.buildify360.com
-FRONTEND_URL=https://app.priya.buildify360.com
-SESSION_DOMAIN=.priya.buildify360.com
-SANCTUM_STATEFUL_DOMAINS=app.priya.buildify360.com,priya.buildify360.com
+```
+ENOENT: .../resources/frontend/.next/prerender-manifest.json
 ```
 
-Then:
-```bash
-php artisan config:clear
-php artisan optimize:clear
-```
+Means **`npm run build` was not run** (or `.next` was deleted) on the server after deploy. Git never contains `.next`.
 
-After that, opening `https://priya.buildify360.com` redirects to the **real** Next login.
+Fix: see **`docs/LIVE_DEPLOY_CHECKLIST.md`** §3.
 
-### 3. Until Node is up
-Use the full UI at: **https://app.priya.buildify360.com/login**  
-(or local **http://localhost:3000/login**)
+## Dual-hat login landing
 
-Do not expect the developed Next screens on `priya.buildify360.com/dashboard` while `FRONTEND_URL` equals `APP_URL` and only PHP is running.
+Chamber Owner + Platform Admin should land on **`/dashboard`**, not `/platform`.
+
+Requires deployed API (`has_chamber_workspace` on `/api/v1/auth/me`) **and** a rebuilt Next app (`b331cb9`+).

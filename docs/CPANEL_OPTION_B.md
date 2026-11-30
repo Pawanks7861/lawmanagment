@@ -21,8 +21,11 @@ SANCTUM_STATEFUL_DOMAINS=app.priya.buildify360.com,priya.buildify360.com
 - Application root: `resources/frontend`
 - Startup file: `server.js`
 - Env: `NEXT_PUBLIC_API_URL=https://priya.buildify360.com`
-- Build: `npm ci && npm run build`
+- Build: `npm ci && npm run build` (**required after every git deploy** — `.next` is not in git)
 - Restart the Node app
+- Confirm: `test -f resources/frontend/.next/prerender-manifest.json`
+
+If Node logs `ENOENT ... prerender-manifest.json`, the build step was skipped.
 
 ## Clear caches
 
@@ -31,4 +34,5 @@ php artisan config:clear
 php artisan optimize:clear
 ```
 
-See also `docs/LIVE_FULL_UI.md` and `docs/deploy/cpanel/README.md`.
+Full host-specific steps: **`docs/LIVE_DEPLOY_CHECKLIST.md`**.  
+Also: `docs/LIVE_FULL_UI.md`, `docs/deploy/cpanel/README.md`.
