@@ -16,15 +16,14 @@ use App\Http\Controllers\ReportsController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TasksController;
 use App\Http\Controllers\TeamController;
+use App\Support\FrontendUrl;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    $frontend = rtrim((string) config('app.frontend_url'), '/');
-    $appUrl = rtrim((string) config('app.url'), '/');
-
-    // Primary product UI is the developed Next.js app in frontend/.
-    if ($frontend !== '' && $frontend !== $appUrl) {
-        return redirect()->away($frontend.'/login');
+    if (FrontendUrl::isExternal()) {
+        return redirect()->away(
+            auth()->check() ? FrontendUrl::dashboard() : FrontendUrl::login()
+        );
     }
 
     return auth()->check()

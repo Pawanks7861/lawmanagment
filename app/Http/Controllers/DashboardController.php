@@ -8,14 +8,20 @@ use App\Models\Hearing;
 use App\Models\Invoice;
 use App\Models\Matter;
 use App\Models\Task;
+use App\Support\FrontendUrl;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class DashboardController extends Controller
 {
-    public function __invoke(Request $request): Response
+    public function __invoke(Request $request): Response|SymfonyResponse
     {
+        if (FrontendUrl::isExternal()) {
+            return redirect()->away(FrontendUrl::dashboard());
+        }
+
         $user = $request->user();
         $chamberId = (int) (app()->bound('current_chamber_id')
             ? app('current_chamber_id')

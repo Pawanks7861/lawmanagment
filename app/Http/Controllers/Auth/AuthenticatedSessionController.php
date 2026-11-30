@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Auth;
 use App\Domain\Auth\Services\UserAccountStatusService;
 use App\Http\Controllers\Controller;
 use App\Rules\SafeEmail;
+use App\Support\FrontendUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -18,8 +20,12 @@ class AuthenticatedSessionController extends Controller
         private readonly UserAccountStatusService $accountStatus,
     ) {}
 
-    public function create(): Response
+    public function create(): Response|SymfonyResponse
     {
+        if (FrontendUrl::isExternal()) {
+            return redirect()->away(FrontendUrl::login());
+        }
+
         return Inertia::render('Auth/Login');
     }
 
