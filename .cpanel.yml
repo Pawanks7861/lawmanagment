@@ -1,0 +1,9 @@
+---
+# cPanel Git Version Control deployment (repo checkout = app root; docroot → public/)
+deployment:
+  tasks:
+    - export PATH=/usr/local/bin:/usr/bin:$PATH
+    - /usr/local/bin/composer install --no-dev --optimize-autoloader --no-interaction
+    - /usr/local/bin/php artisan storage:link || true
+    - /usr/local/bin/php artisan optimize:clear
+    - /bin/chmod -R u+rwX storage bootstrap/cache || true
