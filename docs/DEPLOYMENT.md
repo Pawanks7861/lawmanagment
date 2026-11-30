@@ -47,6 +47,6 @@ SEED_DEMO=false
 7. `php artisan optimize:clear` (or `config:cache` + `route:cache` + `view:cache`)
 8. Cron: `* * * * * php /path/to/artisan schedule:run`
 
-## Note on `frontend/`
+## Note on `resources/frontend/`
 
-Historical Next.js reference only. Not used on live.
+Developed Next.js product UI. Deploy with Node on the `app.` subdomain (Option B). See `docs/CPANEL_OPTION_B.md`.

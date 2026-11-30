@@ -25,7 +25,7 @@ Advocate Suite is **functionally feature-complete for a controlled pilot** with 
 | Laravel regression | `php artisan test` → 103 passed (474) on 2026-11-27 |
 | Composer advisories | `composer audit` exit 4; installed `laravel/framework v11.57.1`, `symfony/*` 7.4.22–7.4.23 |
 | npm advisories | `npm audit` → postcss via `next@15.5.29` (high); force fix wants Next 16 |
-| Config | `backend/.env.example`, `config/session.php`, `config/cors.php`, `config/court_providers.php`, `routes/console.php`, `frontend/public/sw.js` |
+| Config | `backend/.env.example`, `config/session.php`, `config/cors.php`, `config/court_providers.php`, `routes/console.php`, `resources/frontend/public/sw.js` |
 | Docs | `docs/SECURITY.md`, `docs/DEPLOYMENT.md`, Phase 6A–6D docs |
 | Backups | No application backup/restore commands found under `backend/app` |
 | Hosting access | No production/staging VPS credentials provided this session |

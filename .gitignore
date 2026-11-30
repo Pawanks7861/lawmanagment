@@ -18,6 +18,9 @@ auth.json
 # Dependencies / build
 /vendor
 /node_modules
+/resources/frontend/node_modules
+/resources/frontend/.next
+/resources/frontend/test-results
 /public/build
 /public/hot
 /public/storage

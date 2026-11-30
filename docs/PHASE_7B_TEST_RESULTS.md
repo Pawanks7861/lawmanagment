@@ -11,7 +11,7 @@
 | TypeScript | `npx tsc --noEmit` | **Pass** (exit 0) |
 | Next.js webpack build | `npm run build` | **Pass** |
 | npm audit | after postcss override | **0 vulnerabilities** |
-| Playwright | `npx playwright test` | **34 passed** (`frontend/playwright-phase7b.txt`) |
+| Playwright | `npx playwright test` | **34 passed** (`resources/frontend/playwright-phase7b.txt`) |
 
 Baseline entering Phase 7B: 110 passed / 489 assertions. Delta = SafeEmail unit coverage (+8 tests / +8 assertions).
 

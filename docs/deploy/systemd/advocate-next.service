@@ -1,5 +1,5 @@
 # Optional VPS systemd unit for the Next UI (not required on cPanel Node selector).
-# On cPanel use Setup Node.js App + frontend/server.js instead.
+# On cPanel use Setup Node.js App + resources/frontend/server.js instead.
 #
 # [Unit]
 # Description=Advocate Suite Next.js UI
@@ -8,7 +8,7 @@
 # [Service]
 # Type=simple
 # User=www-data
-# WorkingDirectory=/var/www/advocate-suite/frontend
+# WorkingDirectory=/var/www/advocate-suite/resources/frontend
 # Environment=NODE_ENV=production
 # Environment=NEXT_PUBLIC_API_URL=https://priya.buildify360.com
 # Environment=PORT=3000

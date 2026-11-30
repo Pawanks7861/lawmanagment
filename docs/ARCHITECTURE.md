@@ -3,20 +3,20 @@
 ## Product UI (what you developed)
 
 ```
-Browser → Next.js frontend/ (:3000 or app. subdomain)
+Browser → Next.js resources/frontend/ (:3000 or app. subdomain)
               │  Sanctum cookies
               ▼
          Laravel /api/v1  (APP_URL)
 ```
 
-The screens under `frontend/src/app` are the product UI from project start.
+The screens under `resources/frontend/src/app` are the product UI from project start.
 
 `resources/js` Inertia pages are a **fallback shell only**, not the developed product.
 
 ## Live
 
 - API: `https://priya.buildify360.com` (Laravel `public/`)
-- UI: `https://app.priya.buildify360.com` (Node → `frontend/`)  
+- UI: `https://app.priya.buildify360.com` (Node → `resources/frontend/`)  
   See `docs/CPANEL_OPTION_B.md`
 
 ## Auth

@@ -2,13 +2,13 @@
 
 `https://priya.buildify360.com/dashboard` is the **Laravel Inertia shell**.
 
-Your developed product UI is **Next.js** in `frontend/`. It is **not** what cPanel serves from `public/` until you deploy Node.
+Your developed product UI is **Next.js** in `resources/frontend/`. It is **not** what cPanel serves from `public/` until you deploy Node.
 
 ## Fix (Option B)
 
 ### 1. Deploy Next on subdomain
 - Create `app.priya.buildify360.com`
-- cPanel → Setup Node.js App → root = `.../frontend`, startup = `server.js`
+- cPanel → Setup Node.js App → root = `.../resources/frontend`, startup = `server.js`
 - Env: `NEXT_PUBLIC_API_URL=https://priya.buildify360.com`
 - `npm ci && npm run build` → Restart Node app
 - Confirm: `https://app.priya.buildify360.com/login`

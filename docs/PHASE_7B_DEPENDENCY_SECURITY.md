@@ -49,7 +49,7 @@ Laravel **11 has no upstream patch** for CVE-2026-48019 or the other listed advi
 
 ### Remediation
 
-`frontend/package.json` overrides:
+`resources/frontend/package.json` overrides:
 
 ```json
 "overrides": {

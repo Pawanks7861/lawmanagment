@@ -57,7 +57,7 @@
 | 3.2 | Replace direct `$task->update(['status' => ...])` in `TaskController` |
 | 3.3 | **Data backfill (optional):** `UPDATE tasks SET status='pending' WHERE status IN ('todo','Todo');` same for `done`→`completed` *if any rogue rows exist* (*run only after SELECT*) |
 | 3.4 | Frontend: extend kanban columns for `blocked` / `cancelled` OR document as hidden states |
-| 3.5 | Keep `frontend/src/lib/api/tasks.ts` adapter until Phase 3b UI vocabulary alignment |
+| 3.5 | Keep `resources/frontend/src/lib/api/tasks.ts` adapter until Phase 3b UI vocabulary alignment |
 
 **Migrations:**
 

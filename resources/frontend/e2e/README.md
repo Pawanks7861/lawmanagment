@@ -19,7 +19,7 @@ PHP **8.3+** recommended (project tested with 8.3.6).
 
 ## Run tests
 
-From `frontend/`:
+From `resources/frontend/`:
 
 ```bash
 npm run test:e2e

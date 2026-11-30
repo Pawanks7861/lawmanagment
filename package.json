@@ -3,7 +3,10 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "vite build",
+        "frontend:dev": "npm --prefix resources/frontend run dev",
+        "frontend:build": "npm --prefix resources/frontend run build",
+        "frontend:start": "npm --prefix resources/frontend run start"
     },
     "dependencies": {
         "@inertiajs/vue3": "^2.0.0",

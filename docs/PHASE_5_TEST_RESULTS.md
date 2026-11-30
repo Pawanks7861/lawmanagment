@@ -32,7 +32,7 @@ Prior suites still passing: chamber isolation, portal IDOR, documents, hearings,
 
 ## Playwright E2E
 
-**Location:** `frontend/e2e/`  
+**Location:** `resources/frontend/e2e/`  
 **Scripts:** `npm run test:e2e`, `npm run test:e2e:smoke`  
 **Requires:** Laravel `:8000` + Next `:3000` with seeded demo DB
 

@@ -13,7 +13,7 @@
 | TypeScript | **Pass** | `docs/_p7c_tsc.txt` |
 | Next.js webpack build | **Pass** | `docs/_p7c_next_build.txt` |
 | npm audit | **0 vulnerabilities** | CLI |
-| Playwright | **34 passed** (one transient roles failure after stale Next process; full re-run green after restart) | `frontend/playwright-phase7c.txt` |
+| Playwright | **34 passed** (one transient roles failure after stale Next process; full re-run green after restart) | `resources/frontend/playwright-phase7c.txt` |
 
 ## Critical workflow coverage (via existing automated suites)
 

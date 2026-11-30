@@ -2,7 +2,7 @@
 
 ## Use the UI you developed
 
-The product UI you built is in **`frontend/`** (Next.js).
+The product UI is **Next.js** under **`resources/frontend/`**.
 
 | Service | URL |
 |---------|-----|
@@ -18,7 +18,7 @@ Do **not** use `http://127.0.0.1:8010/dashboard` — that is only a temporary In
 C:\wamp64\bin\php\php8.3.6\php.exe artisan serve --host=127.0.0.1 --port=8010
 
 # Terminal 2 — your developed UI
-cd frontend
+cd resources/frontend
 npm install
 npm run dev
 ```

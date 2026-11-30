@@ -1,7 +1,7 @@
 # State Machine Audit — Advocate Suite
 
 **Audit date:** 2026-11-21  
-**Scope:** `backend/` (Laravel API) + `frontend/` (Next.js SPA)  
+**Scope:** `backend/` (Laravel API) + `resources/frontend/` (Next.js SPA)  
 **Method:** Static code inspection (models, migrations, controllers, services, jobs, policies, frontend types and API adapters). **Database row inspection was not run in this audit**; observed values below are from code, seeders, and tests unless marked *DB inspection recommended*.
 
 ## Executive summary
@@ -12,7 +12,7 @@ Advocate Suite uses **string columns** (and a few booleans/timestamps) for lifec
 
 | Area | Issue |
 |------|--------|
-| **Task** | Backend canonical values: `pending`, `completed`, … Frontend kanban/UI: `todo`, `done`. Adapter in `frontend/src/lib/api/tasks.ts` maps at the HTTP boundary only. |
+| **Task** | Backend canonical values: `pending`, `completed`, … Frontend kanban/UI: `todo`, `done`. Adapter in `resources/frontend/src/lib/api/tasks.ts` maps at the HTTP boundary only. |
 | **ClientUpdate** | Lifecycle expressed as `visible_to_client` boolean + `approved_at`, not a `status` column. |
 | **Hearing preparation** | UI documents `not_started` / `in_progress` / `ready`; API allows any string ≤100 chars; `complete` workflow does not persist preparation on the completed hearing. |
 | **Invoice** | `paid` / `partially_paid` mutated only in `InvoiceService::refreshOutstanding` (no dedicated transition API). |
@@ -47,7 +47,7 @@ For each lifecycle field:
 | **Observed values** | `pending`, `scanning`, `clean`, `infected`, `scan_failed`, `skipped` (`DocumentScanStatus::ALL`) |
 | **Mutators** | `DocumentController` (upload, new version, `rescan`), `ScanDocumentJob`, `PortalDocumentController` (portal upload path), `MalwareScannerInterface` implementations via job |
 | **Validation** | Filter query uses `in_array(..., DocumentScanStatus::ALL)`; **no** `Rule::in` on write (job/scanner sets values) |
-| **UI** | `StatusBadge` custom labels; `isDocumentDownloadAllowed` / `downloadBlockedMessage` in `frontend/src/lib/api/documents.ts`; chamber + portal document pages |
+| **UI** | `StatusBadge` custom labels; `isDocumentDownloadAllowed` / `downloadBlockedMessage` in `resources/frontend/src/lib/api/documents.ts`; chamber + portal document pages |
 | **Soft delete** | `documents` uses `SoftDeletes` (archive). Scan status is independent of archive. |
 | **Duplicate truth** | Document header `scan_status` vs per-version `scan_status` — kept in sync on upload/rescan/job for latest version; older versions retain historical scan status. |
 | **Recommendation** | **PHP enum** mirroring `DocumentScanStatus` + **`DocumentScanTransitionService`** invoked only from controller job dispatch and `ScanDocumentJob`. |
@@ -74,7 +74,7 @@ For each lifecycle field:
 | **Observed values** | `draft`, `finalized`, `void`, `partially_paid`, `paid` (from `InvoiceService` and tests) |
 | **Mutators** | `InvoiceController::store` (`draft`), `InvoiceService::finalize`, `InvoiceService::void`, `InvoiceService::refreshOutstanding` (payment-driven → `partially_paid` / `paid`), `PaymentAllocationService` → `refreshOutstanding` |
 | **Validation** | **Free-form** on model; business rules in service (`InvalidArgumentException`) and `InvoicePolicy` (`update` only when `draft`) |
-| **UI** | `StatusBadge`; invoices list/detail (`frontend/src/app/(chamber)/fees/...`) |
+| **UI** | `StatusBadge`; invoices list/detail (`resources/frontend/src/app/(chamber)/fees/...`) |
 | **Soft delete** | `SoftDeletes` on invoices — distinct from `void` |
 | **Duplicate truth** | `status` vs `amount_paid` / `outstanding_amount` / allocations — status derived for finalized invoices |
 | **Recommendation** | **Enum + `InvoiceTransitionService`**. Keep payment-driven transitions inside `refreshOutstanding` but route all status writes through one service. |
@@ -136,7 +136,7 @@ For each lifecycle field:
 | **Observed values (frontend)** | `todo`, `in_progress`, `done`, `cancelled` (types); kanban columns: todo / in_progress / done only |
 | **Mutators** | `TaskController::store` / `update`, `updateStatus`, `HearingService::complete` (creates tasks as `pending`) |
 | **Validation** | `Rule::in([...5 backend values...])` |
-| **UI** | `frontend/src/lib/api/tasks.ts` maps `todo`↔`pending`, `done`↔`completed`; task pages use UI labels; **kanban does not show `blocked` or `cancelled` columns** |
+| **UI** | `resources/frontend/src/lib/api/tasks.ts` maps `todo`↔`pending`, `done`↔`completed`; task pages use UI labels; **kanban does not show `blocked` or `cancelled` columns** |
 | **Soft delete** | `SoftDeletes` (delete endpoint) |
 | **Duplicate truth** | Frontend alias vs DB canonical; server kanban (`layout=kanban`) uses backend keys — **not wired from current tasks page** |
 | **Recommendation** | **Enum (`TaskStatus`)** + single transition service. **Normalize**: either adopt backend vocabulary in UI or add API alias layer consistently including kanban endpoint. |
@@ -182,7 +182,7 @@ For each lifecycle field:
 | **Derived states (code)** | Disabled (`confirmed_at` null, secret null); Pending setup (secret set, `confirmed_at` null); Enabled (`confirmed_at` set); Challenge lock (`locked_until` future) |
 | **Mutators** | `TwoFactorService` (setup, confirm, disable, recovery regen, challenge verify/fail); `TwoFactorSetupController`, `TwoFactorManageController`, `TwoFactorChallengeController` |
 | **Validation** | Service-level `ValidationException`, not column enums |
-| **UI** | Login challenge flow; `frontend/src/app/(chamber)/settings/security/page.tsx`; `two_factor_enabled` on `/me` |
+| **UI** | Login challenge flow; `resources/frontend/src/app/(chamber)/settings/security/page.tsx`; `two_factor_enabled` on `/me` |
 | **Chamber policy** | `chamber_settings` key `require_two_factor` via `ChamberSecuritySettings` — affects login payload flags, not user column |
 | **Recommendation** | **`TwoFactorEnrollment` enum (derived)** + document transitions; optional persisted `two_factor_status` only if querying enrolled users at scale (*not required now*). |
 
@@ -226,7 +226,7 @@ For each lifecycle field:
 | **Observed states** | Draft (false, null), Published (true, `approved_at` set) — **inferred**, no `status` column |
 | **Mutators** | `ClientUpdateController::store` (draft), `approve` |
 | **Validation** | No status field |
-| **UI** | **No chamber frontend** under `frontend/src` for client-updates (API only); portal lists `visible_to_client = true` |
+| **UI** | **No chamber frontend** under `resources/frontend/src` for client-updates (API only); portal lists `visible_to_client = true` |
 | **Recommendation** | Add **`status`** enum (`draft`, `published`, `rejected` optional) **additively**; backfill from boolean (see migration plan). **`ClientUpdateTransitionService`**. |
 
 ---
