@@ -156,6 +156,8 @@ Route::middleware(['auth', 'user.active'])->group(function () {
         Route::get('/notifications', [ModulePagesController::class, 'notifications'])->name('notifications.index');
 
         Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
+        Route::put('/settings/chamber', [SettingsController::class, 'updateChamber'])->name('settings.chamber.update');
+        Route::put('/settings/profile', [SettingsController::class, 'updateProfile'])->name('settings.profile.update');
         Route::get('/settings/courts', [CourtsController::class, 'index'])->name('settings.courts');
         Route::get('/settings/courts/create', [CourtsController::class, 'create'])->name('settings.courts.create');
         Route::post('/settings/courts', [CourtsController::class, 'store'])->name('settings.courts.store');

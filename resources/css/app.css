@@ -25,3 +25,40 @@
 body {
     @apply bg-page-bg text-body antialiased;
 }
+
+/* Dark sidebar — thin translucent thumb (matches former Next.js UI) */
+.sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(255 255 255 / 0.28) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgb(255 255 255 / 0.28);
+    border-radius: 999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgb(255 255 255 / 0.45);
+}
+
+.module-tabs-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+}
+
+.module-tabs-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+
+.module-tabs-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: 999px;
+}
