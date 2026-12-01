@@ -23,6 +23,10 @@ defineProps({ task: { type: Object, required: true } });
                     <dt class="text-muted">Due</dt>
                     <dd>{{ task.due_date || '—' }}</dd>
                 </div>
+                <div>
+                    <dt class="text-muted">Team member</dt>
+                    <dd>{{ task.assignee?.name || 'Unassigned' }}</dd>
+                </div>
                 <div class="sm:col-span-2">
                     <dt class="text-muted">Description</dt>
                     <dd class="whitespace-pre-wrap">{{ task.description || '—' }}</dd>

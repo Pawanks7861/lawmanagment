@@ -19,6 +19,10 @@ const hasActions = computed(() => Boolean(props.destroyRoute || props.showRoute 
 
 const destroyRow = (row) => {
     if (!props.destroyRoute || !row?.id) return;
+    if (row.is_deletable === false || row.is_owner === true) {
+        alert(row.is_owner ? 'Chamber owner cannot be removed.' : 'This record cannot be deleted.');
+        return;
+    }
     if (!confirm('Delete this record?')) return;
     router.delete(route(props.destroyRoute, row.id));
 };

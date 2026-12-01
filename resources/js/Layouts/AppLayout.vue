@@ -5,7 +5,6 @@ import { Link, useForm, usePage } from '@inertiajs/vue3';
 const page = usePage();
 const user = computed(() => page.props.auth?.user);
 const chamber = computed(() => page.props.auth?.current_chamber);
-const isPlatform = computed(() => Boolean(user.value?.is_platform_admin));
 const logout = useForm({});
 const expanded = ref({});
 
@@ -192,18 +191,6 @@ function logoutSubmit() {
                         <span class="truncate">{{ item.label }}</span>
                     </Link>
                 </template>
-                <Link
-                    v-if="isPlatform"
-                    href="/platform"
-                    class="flex items-center rounded-lg px-3 py-2 font-medium transition-colors"
-                    :class="
-                        pathOf($page.url).startsWith('/platform')
-                            ? 'bg-white/10 text-white'
-                            : 'text-white/70 hover:bg-white/5 hover:text-white'
-                    "
-                >
-                    Platform admin
-                </Link>
             </nav>
             <div class="border-t border-white/10 p-4 text-xs">
                 <p class="truncate text-sm text-white">{{ user?.name }}</p>

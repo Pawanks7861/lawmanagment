@@ -27,7 +27,7 @@ Point the vhost / cPanel domain at `public/`.
 - [ ] `/login` renders
 - [ ] Chamber login → `/dashboard` with sidebar modules
 - [ ] `/clients`, `/matters`, `/hearings`, `/tasks`, `/fees` load
-- [ ] Dual-hat user can open `/platform`
+- [ ] `/platform` redirects to `/dashboard` (no Platform UI)
 - [ ] No Node / Next.js process required
 
-You do **not** need a Next.js Node app for Option B.
+You do **not** need a Next.js Node app for the product UI.

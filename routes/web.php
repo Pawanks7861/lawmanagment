@@ -8,13 +8,14 @@ use App\Http\Controllers\CourtsController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DeadlinesController;
 use App\Http\Controllers\DocumentsController;
+use App\Http\Controllers\DocumentTemplatesController;
+use App\Http\Controllers\GeneratedDocumentsController;
 use App\Http\Controllers\HearingsController;
+use App\Http\Controllers\IntegrationsController;
 use App\Http\Controllers\InvoicesController;
 use App\Http\Controllers\MattersController;
 use App\Http\Controllers\ModulePagesController;
 use App\Http\Controllers\PaymentsController;
-use App\Http\Controllers\Platform\PlatformChambersController;
-use App\Http\Controllers\Platform\PlatformDashboardController;
 use App\Http\Controllers\Portal\PortalDashboardController;
 use App\Http\Controllers\Portal\PortalPagesController;
 use App\Http\Controllers\ReportsController;
@@ -99,8 +100,21 @@ Route::middleware(['auth', 'user.active'])->group(function () {
         Route::get('/documents', [DocumentsController::class, 'index'])->name('documents.index');
         Route::get('/documents/create', [DocumentsController::class, 'create'])->name('documents.create');
         Route::post('/documents', [DocumentsController::class, 'store'])->name('documents.store');
-        Route::get('/documents/templates', [ModulePagesController::class, 'documentTemplates'])->name('documents.templates');
-        Route::get('/documents/generated', [ModulePagesController::class, 'documentsGenerated'])->name('documents.generated');
+
+        Route::get('/documents/templates', [DocumentTemplatesController::class, 'index'])->name('documents.templates');
+        Route::get('/documents/templates/create', [DocumentTemplatesController::class, 'create'])->name('documents.templates.create');
+        Route::post('/documents/templates', [DocumentTemplatesController::class, 'store'])->name('documents.templates.store');
+        Route::get('/documents/templates/{document_template}', [DocumentTemplatesController::class, 'show'])->name('documents.templates.show');
+        Route::get('/documents/templates/{document_template}/edit', [DocumentTemplatesController::class, 'edit'])->name('documents.templates.edit');
+        Route::put('/documents/templates/{document_template}', [DocumentTemplatesController::class, 'update'])->name('documents.templates.update');
+        Route::delete('/documents/templates/{document_template}', [DocumentTemplatesController::class, 'destroy'])->name('documents.templates.destroy');
+        Route::post('/documents/templates/{document_template}/preview', [DocumentTemplatesController::class, 'preview'])->name('documents.templates.preview');
+        Route::post('/documents/templates/{document_template}/generate', [DocumentTemplatesController::class, 'generate'])->name('documents.templates.generate');
+
+        Route::get('/documents/generated', [GeneratedDocumentsController::class, 'index'])->name('documents.generated');
+        Route::get('/documents/generated/{generated_document}', [GeneratedDocumentsController::class, 'show'])->name('documents.generated.show');
+        Route::put('/documents/generated/{generated_document}', [GeneratedDocumentsController::class, 'update'])->name('documents.generated.update');
+
         Route::get('/documents/ai-drafting', [ModulePagesController::class, 'documentsAiDrafting'])->name('documents.ai-drafting');
         Route::get('/documents/{document}/edit', [DocumentsController::class, 'edit'])->name('documents.edit');
         Route::put('/documents/{document}', [DocumentsController::class, 'update'])->name('documents.update');
@@ -128,7 +142,13 @@ Route::middleware(['auth', 'user.active'])->group(function () {
         Route::post('/fees/payments', [PaymentsController::class, 'store'])->name('fees.payments.store');
 
         Route::get('/team', [TeamController::class, 'index'])->name('team.index');
-        Route::get('/team/workload', [ModulePagesController::class, 'teamWorkload'])->name('team.workload');
+        Route::get('/team/create', [TeamController::class, 'create'])->name('team.create');
+        Route::post('/team', [TeamController::class, 'store'])->name('team.store');
+        Route::get('/team/workload', [TeamController::class, 'workload'])->name('team.workload');
+        Route::post('/team/tasks/{task}/reassign', [TeamController::class, 'reassignTask'])->name('team.tasks.reassign');
+        Route::get('/team/{member}/edit', [TeamController::class, 'edit'])->name('team.edit');
+        Route::put('/team/{member}', [TeamController::class, 'update'])->name('team.update');
+        Route::delete('/team/{member}', [TeamController::class, 'destroy'])->name('team.destroy');
         Route::get('/reports', [ReportsController::class, 'index'])->name('reports.index');
 
         Route::get('/ai', [ModulePagesController::class, 'aiAssistant'])->name('ai.index');
@@ -137,16 +157,29 @@ Route::middleware(['auth', 'user.active'])->group(function () {
 
         Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
         Route::get('/settings/courts', [CourtsController::class, 'index'])->name('settings.courts');
+        Route::get('/settings/courts/create', [CourtsController::class, 'create'])->name('settings.courts.create');
+        Route::post('/settings/courts', [CourtsController::class, 'store'])->name('settings.courts.store');
+        Route::get('/settings/courts/{court}/edit', [CourtsController::class, 'edit'])->name('settings.courts.edit');
+        Route::put('/settings/courts/{court}', [CourtsController::class, 'update'])->name('settings.courts.update');
+        Route::delete('/settings/courts/{court}', [CourtsController::class, 'destroy'])->name('settings.courts.destroy');
         Route::get('/settings/roles', [SettingsController::class, 'roles'])->name('settings.roles');
-        Route::get('/settings/integrations', [ModulePagesController::class, 'settingsIntegrations'])->name('settings.integrations');
+        Route::get('/settings/roles/create', [SettingsController::class, 'createRole'])->name('settings.roles.create');
+        Route::post('/settings/roles', [SettingsController::class, 'storeRole'])->name('settings.roles.store');
+        Route::get('/settings/roles/{role}/edit', [SettingsController::class, 'editRole'])->name('settings.roles.edit');
+        Route::put('/settings/roles/{role}', [SettingsController::class, 'updateRole'])->name('settings.roles.update');
+        Route::delete('/settings/roles/{role}', [SettingsController::class, 'destroyRole'])->name('settings.roles.destroy');
+        Route::get('/settings/integrations', [IntegrationsController::class, 'index'])->name('settings.integrations');
+        Route::post('/settings/integrations', [IntegrationsController::class, 'store'])->name('settings.integrations.store');
+        Route::post('/settings/integrations/{integration}/test', [IntegrationsController::class, 'test'])->name('settings.integrations.test');
+        Route::post('/settings/integrations/{integration}/enable', [IntegrationsController::class, 'enable'])->name('settings.integrations.enable');
+        Route::post('/settings/integrations/{integration}/disable', [IntegrationsController::class, 'disable'])->name('settings.integrations.disable');
         Route::get('/settings/ai', [ModulePagesController::class, 'settingsAi'])->name('settings.ai');
         Route::get('/settings/security', [ModulePagesController::class, 'settingsSecurity'])->name('settings.security');
     });
 
-    Route::middleware('platform.admin')->prefix('platform')->group(function () {
-        Route::get('/', PlatformDashboardController::class)->name('platform.dashboard');
-        Route::get('/chambers', [PlatformChambersController::class, 'index'])->name('platform.chambers');
-    });
+    // Legacy Platform UI removed — chamber product only.
+    Route::redirect('/platform', '/dashboard');
+    Route::redirect('/platform/{any}', '/dashboard')->where('any', '.*');
 
     Route::middleware('client.portal')->prefix('portal')->group(function () {
         Route::get('/dashboard', PortalDashboardController::class)->name('portal.dashboard');

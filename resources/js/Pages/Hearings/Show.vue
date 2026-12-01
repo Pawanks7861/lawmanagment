@@ -12,6 +12,19 @@ defineProps({ hearing: { type: Object, required: true } });
         <ModuleShell title="Hearing detail" :subtitle="hearing.matter?.title || 'Hearing'">
             <dl class="grid gap-3 text-sm sm:grid-cols-2">
                 <div>
+                    <dt class="text-muted">Matter</dt>
+                    <dd>
+                        <Link
+                            v-if="hearing.matter?.id"
+                            :href="route('matters.show', hearing.matter.id)"
+                            class="font-medium text-heading underline"
+                        >
+                            {{ hearing.matter.matter_number }} — {{ hearing.matter.title }}
+                        </Link>
+                        <span v-else>—</span>
+                    </dd>
+                </div>
+                <div>
                     <dt class="text-muted">Scheduled</dt>
                     <dd>
                         {{
@@ -32,6 +45,18 @@ defineProps({ hearing: { type: Object, required: true } });
                 <div>
                     <dt class="text-muted">Courtroom</dt>
                     <dd>{{ hearing.courtroom || '—' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-muted">Bench</dt>
+                    <dd>{{ hearing.bench || '—' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-muted">Purpose</dt>
+                    <dd>{{ hearing.purpose || '—' }}</dd>
+                </div>
+                <div>
+                    <dt class="text-muted">Item number</dt>
+                    <dd>{{ hearing.item_number || '—' }}</dd>
                 </div>
                 <div class="sm:col-span-2">
                     <dt class="text-muted">Notes</dt>

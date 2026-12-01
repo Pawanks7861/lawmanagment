@@ -5,8 +5,8 @@ namespace App\Support;
 use App\Models\User;
 
 /**
- * Chamber-first landing for Inertia (Option B single URL).
- * Chamber-first home path for dual-hat and single-role users.
+ * Chamber-first landing for Inertia (single product UI).
+ * There is no separate Platform console in the web UI.
  */
 final class HomePath
 {
@@ -27,14 +27,6 @@ final class HomePath
 
         if ($user->hasRole('client')) {
             return route('portal.dashboard');
-        }
-
-        if (self::hasChamberWorkspace($user)) {
-            return route('dashboard');
-        }
-
-        if ($user->is_platform_admin) {
-            return route('platform.dashboard');
         }
 
         return route('dashboard');

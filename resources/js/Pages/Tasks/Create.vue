@@ -5,11 +5,13 @@ import { Head, Link, useForm } from '@inertiajs/vue3';
 
 const props = defineProps({
     matters: { type: Array, default: () => [] },
+    members: { type: Array, default: () => [] },
 });
 
 const form = useForm({
     title: '',
     matter_id: '',
+    assigned_to: '',
     description: '',
     priority: 'medium',
     status: 'pending',
@@ -26,8 +28,14 @@ const submit = () => form.post(route('tasks.store'));
             <form class="space-y-4" @submit.prevent="submit">
                 <div class="space-y-1">
                     <label class="text-sm font-medium">Title</label>
-                    <input v-model="form.title" required class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
+                    <input
+                        v-model="form.title"
+                        required
+                        class="w-full rounded-lg border border-border px-3 py-2 text-sm"
+                    />
+                    <p v-if="form.errors.title" class="text-xs text-red-600">{{ form.errors.title }}</p>
                 </div>
+
                 <div class="space-y-1">
                     <label class="text-sm font-medium">Matter (optional)</label>
                     <select v-model="form.matter_id" class="w-full rounded-lg border border-border px-3 py-2 text-sm">
@@ -37,10 +45,34 @@ const submit = () => form.post(route('tasks.store'));
                         </option>
                     </select>
                 </div>
+
+                <div class="space-y-1">
+                    <label class="text-sm font-medium">Team member</label>
+                    <select
+                        v-model="form.assigned_to"
+                        class="w-full rounded-lg border border-border px-3 py-2 text-sm"
+                    >
+                        <option value="">Unassigned</option>
+                        <option v-for="member in members" :key="member.id" :value="member.id">
+                            {{ member.name
+                            }}{{ member.designation ? ` · ${member.designation}` : '' }}
+                        </option>
+                    </select>
+                    <p v-if="!members.length" class="text-xs text-muted">
+                        Add active team members under Team / Chamber first.
+                    </p>
+                    <p v-if="form.errors.assigned_to" class="text-xs text-red-600">
+                        {{ form.errors.assigned_to }}
+                    </p>
+                </div>
+
                 <div class="grid gap-4 sm:grid-cols-2">
                     <div class="space-y-1">
                         <label class="text-sm font-medium">Priority</label>
-                        <select v-model="form.priority" class="w-full rounded-lg border border-border px-3 py-2 text-sm">
+                        <select
+                            v-model="form.priority"
+                            class="w-full rounded-lg border border-border px-3 py-2 text-sm"
+                        >
                             <option value="low">Low</option>
                             <option value="medium">Medium</option>
                             <option value="high">High</option>
@@ -48,13 +80,23 @@ const submit = () => form.post(route('tasks.store'));
                     </div>
                     <div class="space-y-1">
                         <label class="text-sm font-medium">Due date</label>
-                        <input v-model="form.due_date" type="date" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
+                        <input
+                            v-model="form.due_date"
+                            type="date"
+                            class="w-full rounded-lg border border-border px-3 py-2 text-sm"
+                        />
                     </div>
                 </div>
+
                 <div class="space-y-1">
                     <label class="text-sm font-medium">Description</label>
-                    <textarea v-model="form.description" rows="3" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
+                    <textarea
+                        v-model="form.description"
+                        rows="3"
+                        class="w-full rounded-lg border border-border px-3 py-2 text-sm"
+                    />
                 </div>
+
                 <div class="flex gap-3">
                     <button
                         type="submit"
@@ -63,7 +105,12 @@ const submit = () => form.post(route('tasks.store'));
                     >
                         Save task
                     </button>
-                    <Link :href="route('tasks.index')" class="rounded-lg border border-border px-4 py-2 text-sm">Cancel</Link>
+                    <Link
+                        :href="route('tasks.index')"
+                        class="rounded-lg border border-border px-4 py-2 text-sm"
+                    >
+                        Cancel
+                    </Link>
                 </div>
             </form>
         </FormPage>

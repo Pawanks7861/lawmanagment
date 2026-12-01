@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Domain\Team\Enums\ChamberMemberStatus;
+use App\Models\ChamberMember;
 use App\Models\Matter;
 use App\Models\Task;
 use Illuminate\Http\RedirectResponse;
@@ -20,16 +22,26 @@ class TasksController extends Controller
 
         return Inertia::render('Tasks/Index', [
             'tasks' => Task::forChamber($chamberId)
+                ->with(['assignee:id,name', 'matter:id,title,matter_number'])
                 ->latest()
                 ->limit(100)
-                ->get(['id', 'title', 'status', 'priority', 'due_date', 'matter_id', 'created_at']),
+                ->get(['id', 'title', 'status', 'priority', 'due_date', 'matter_id', 'assigned_to', 'created_at'])
+                ->map(fn (Task $task) => [
+                    'id' => $task->id,
+                    'title' => $task->title,
+                    'status' => $task->status instanceof \BackedEnum ? $task->status->value : $task->status,
+                    'priority' => $task->priority,
+                    'due_date' => $task->due_date?->toDateString(),
+                    'assignee' => $task->assignee?->name,
+                    'matter' => $task->matter?->title,
+                ]),
         ]);
     }
 
     public function show(Task $task): Response
     {
         $this->authorize('view', $task);
-        $task->load(['matter:id,title,matter_number']);
+        $task->load(['matter:id,title,matter_number', 'assignee:id,name,email']);
 
         return Inertia::render('Tasks/Show', [
             'task' => [
@@ -40,6 +52,8 @@ class TasksController extends Controller
                 'priority' => $task->priority,
                 'due_date' => $task->due_date?->toDateString(),
                 'matter_id' => $task->matter_id,
+                'assigned_to' => $task->assigned_to,
+                'assignee' => $task->assignee?->only(['id', 'name', 'email']),
                 'matter' => $task->matter?->only(['id', 'title', 'matter_number']),
             ],
         ]);
@@ -51,6 +65,7 @@ class TasksController extends Controller
 
         return Inertia::render('Tasks/Create', [
             'matters' => $this->matterOptions(),
+            'members' => $this->memberOptions(),
         ]);
     }
 
@@ -63,7 +78,8 @@ class TasksController extends Controller
         $data['created_by'] = $request->user()->id;
         $data['status'] = $data['status'] ?? 'pending';
         $data['priority'] = $data['priority'] ?? 'medium';
-        $data['matter_id'] = $data['matter_id'] ?: null;
+        $data['matter_id'] = ($data['matter_id'] ?? null) ?: null;
+        $data['assigned_to'] = ($data['assigned_to'] ?? null) ?: null;
 
         Task::query()->create($data);
 
@@ -83,8 +99,10 @@ class TasksController extends Controller
                 'priority' => $task->priority,
                 'due_date' => $task->due_date?->toDateString(),
                 'matter_id' => $task->matter_id,
+                'assigned_to' => $task->assigned_to,
             ],
             'matters' => $this->matterOptions(),
+            'members' => $this->memberOptions(),
         ]);
     }
 
@@ -95,6 +113,9 @@ class TasksController extends Controller
         $data = $this->validated($request, partial: true);
         if (array_key_exists('matter_id', $data)) {
             $data['matter_id'] = $data['matter_id'] ?: null;
+        }
+        if (array_key_exists('assigned_to', $data)) {
+            $data['assigned_to'] = $data['assigned_to'] ?: null;
         }
         $task->update($data);
 
@@ -116,13 +137,40 @@ class TasksController extends Controller
             ->get(['id', 'title', 'matter_number']);
     }
 
+    private function memberOptions()
+    {
+        $chamberId = (int) app('current_chamber_id');
+
+        return ChamberMember::query()
+            ->where('chamber_id', $chamberId)
+            ->where('status', ChamberMemberStatus::Active)
+            ->with('user:id,name,email,designation')
+            ->get()
+            ->filter(fn (ChamberMember $member) => $member->user)
+            ->map(fn (ChamberMember $member) => [
+                'id' => $member->user_id,
+                'name' => $member->user?->name,
+                'email' => $member->user?->email,
+                'designation' => $member->designation ?: $member->user?->designation,
+            ])
+            ->values();
+    }
+
     private function validated(Request $request, bool $partial = false): array
     {
         $required = $partial ? 'sometimes' : 'required';
+        $chamberId = (int) app('current_chamber_id');
 
         return $request->validate([
             'title' => [$required, 'string', 'max:255'],
             'matter_id' => ['nullable', 'exists:matters,id'],
+            'assigned_to' => [
+                'nullable',
+                'integer',
+                Rule::exists('chamber_members', 'user_id')->where(fn ($q) => $q
+                    ->where('chamber_id', $chamberId)
+                    ->where('status', ChamberMemberStatus::Active->value)),
+            ],
             'description' => ['nullable', 'string'],
             'priority' => ['nullable', 'string', 'max:50'],
             'status' => ['nullable', Rule::in(['pending', 'in_progress', 'blocked', 'completed', 'cancelled'])],

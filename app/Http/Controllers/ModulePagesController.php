@@ -14,7 +14,6 @@ use App\Models\FeeAgreement;
 use App\Models\FeeEntry;
 use App\Models\GeneratedDocument;
 use App\Models\Hearing;
-use App\Models\IntegrationConnection;
 use App\Models\Invoice;
 use App\Models\Matter;
 use App\Models\MatterExpense;
@@ -339,15 +338,6 @@ class ModulePagesController extends Controller
 
         return Inertia::render('Notifications/Index', [
             'notifications' => $notifications,
-        ]);
-    }
-
-    public function settingsIntegrations(): Response
-    {
-        return Inertia::render('Settings/Integrations', [
-            'integrations' => IntegrationConnection::forChamber($this->chamberId())
-                ->latest()
-                ->get(['id', 'provider', 'name', 'status', 'last_synced_at', 'updated_at']),
         ]);
     }
 

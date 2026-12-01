@@ -25,6 +25,10 @@ const columns = [
             empty="No courts configured yet."
             :rows="courts"
             :columns="columns"
+            :create-href="route('settings.courts.create')"
+            create-label="Add court"
+            edit-route="settings.courts.edit"
+            destroy-route="settings.courts.destroy"
         />
     </AppLayout>
 </template>

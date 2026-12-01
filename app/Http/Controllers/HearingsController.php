@@ -36,17 +36,7 @@ class HearingsController extends Controller
         $hearing->load(['matter:id,title,matter_number']);
 
         return Inertia::render('Hearings/Show', [
-            'hearing' => [
-                'id' => $hearing->id,
-                'matter_id' => $hearing->matter_id,
-                'scheduled_at' => optional($hearing->scheduled_at)?->format('Y-m-d\TH:i'),
-                'hearing_type' => $hearing->hearing_type,
-                'status' => $hearing->status instanceof \BackedEnum ? $hearing->status->value : $hearing->status,
-                'courtroom' => $hearing->courtroom,
-                'bench' => $hearing->bench,
-                'notes' => $hearing->notes,
-                'matter' => $hearing->matter?->only(['id', 'title', 'matter_number']),
-            ],
+            'hearing' => $this->hearingPayload($hearing),
         ]);
     }
 
@@ -81,9 +71,9 @@ class HearingsController extends Controller
         $this->authorize('create', Hearing::class);
 
         $data = $this->validated($request);
-        $this->hearings->create((int) app('current_chamber_id'), $data, $request->user()->id);
+        $hearing = $this->hearings->create((int) app('current_chamber_id'), $data, $request->user()->id);
 
-        return redirect()->route('hearings.index')->with('success', 'Hearing scheduled.');
+        return redirect()->route('hearings.show', $hearing)->with('success', 'Hearing scheduled.');
     }
 
     public function edit(Hearing $hearing): Response
@@ -91,16 +81,7 @@ class HearingsController extends Controller
         $this->authorize('update', $hearing);
 
         return Inertia::render('Hearings/Edit', [
-            'hearing' => [
-                'id' => $hearing->id,
-                'matter_id' => $hearing->matter_id,
-                'scheduled_at' => optional($hearing->scheduled_at)?->format('Y-m-d\TH:i'),
-                'hearing_type' => $hearing->hearing_type,
-                'status' => $hearing->status instanceof \BackedEnum ? $hearing->status->value : $hearing->status,
-                'courtroom' => $hearing->courtroom,
-                'bench' => $hearing->bench,
-                'notes' => $hearing->notes,
-            ],
+            'hearing' => $this->hearingPayload($hearing),
             'matters' => $this->matterOptions(),
         ]);
     }
@@ -123,6 +104,25 @@ class HearingsController extends Controller
         return redirect()->route('hearings.index')->with('success', 'Hearing removed.');
     }
 
+    private function hearingPayload(Hearing $hearing): array
+    {
+        return [
+            'id' => $hearing->id,
+            'matter_id' => $hearing->matter_id,
+            'scheduled_at' => optional($hearing->scheduled_at)?->format('Y-m-d\TH:i'),
+            'hearing_type' => $hearing->hearing_type,
+            'status' => $hearing->status instanceof \BackedEnum ? $hearing->status->value : $hearing->status,
+            'courtroom' => $hearing->courtroom,
+            'bench' => $hearing->bench,
+            'purpose' => $hearing->purpose,
+            'item_number' => $hearing->item_number,
+            'notes' => $hearing->notes,
+            'matter' => $hearing->relationLoaded('matter')
+                ? $hearing->matter?->only(['id', 'title', 'matter_number'])
+                : null,
+        ];
+    }
+
     private function matterOptions()
     {
         return Matter::forChamber((int) app('current_chamber_id'))
@@ -140,6 +140,8 @@ class HearingsController extends Controller
             'hearing_type' => ['nullable', 'string', 'max:100'],
             'courtroom' => ['nullable', 'string', 'max:255'],
             'bench' => ['nullable', 'string', 'max:255'],
+            'purpose' => ['nullable', 'string', 'max:255'],
+            'item_number' => ['nullable', 'string', 'max:50'],
             'notes' => ['nullable', 'string'],
             'status' => ['nullable', Rule::in(['scheduled', 'completed', 'adjourned', 'cancelled'])],
         ]);

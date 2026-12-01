@@ -13,6 +13,10 @@ const form = useForm({
     hearing_type: 'Appearance',
     courtroom: '',
     bench: '',
+    purpose: '',
+    item_number: '',
+    notes: '',
+    status: 'scheduled',
 });
 
 const submit = () => form.post(route('hearings.store'));
@@ -43,9 +47,38 @@ const submit = () => form.post(route('hearings.store'));
                         <input v-model="form.hearing_type" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
                     </div>
                     <div class="space-y-1">
+                        <label class="text-sm font-medium">Status</label>
+                        <select v-model="form.status" class="w-full rounded-lg border border-border px-3 py-2 text-sm">
+                            <option value="scheduled">Scheduled</option>
+                            <option value="completed">Completed</option>
+                            <option value="adjourned">Adjourned</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="space-y-1">
                         <label class="text-sm font-medium">Courtroom</label>
                         <input v-model="form.courtroom" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
                     </div>
+                    <div class="space-y-1">
+                        <label class="text-sm font-medium">Bench</label>
+                        <input v-model="form.bench" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
+                    </div>
+                </div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div class="space-y-1">
+                        <label class="text-sm font-medium">Purpose</label>
+                        <input v-model="form.purpose" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-sm font-medium">Item number</label>
+                        <input v-model="form.item_number" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-sm font-medium">Notes</label>
+                    <textarea v-model="form.notes" rows="3" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
                 </div>
                 <div class="flex gap-3">
                     <button

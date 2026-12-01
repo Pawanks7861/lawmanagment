@@ -36,6 +36,7 @@ auth.json
 /storage/app/private/
 
 # Test / coverage
+/tests
 /coverage
 Homestead.json
 Homestead.yaml

@@ -31,9 +31,10 @@ class DocumentsController extends Controller
 
         return Inertia::render('Documents/Index', [
             'documents' => Document::forChamber($chamberId)
+                ->with(['matter:id,title,matter_number'])
                 ->latest()
                 ->limit(100)
-                ->get(['id', 'title', 'document_type', 'category', 'scan_status', 'created_at']),
+                ->get(['id', 'title', 'document_type', 'category', 'matter_id', 'original_filename', 'scan_status', 'created_at']),
         ]);
     }
 
@@ -102,6 +103,8 @@ class DocumentsController extends Controller
     {
         $this->authorize('view', $document);
 
+        $document->load(['matter:id,title,matter_number']);
+
         return Inertia::render('Documents/Show', [
             'document' => [
                 'id' => $document->id,
@@ -109,8 +112,11 @@ class DocumentsController extends Controller
                 'description' => $document->description,
                 'original_filename' => $document->original_filename,
                 'mime_type' => $document->mime_type,
+                'file_size' => $document->file_size,
                 'category' => $document->category,
                 'document_type' => $document->document_type,
+                'matter_id' => $document->matter_id,
+                'matter' => $document->matter?->only(['id', 'title', 'matter_number']),
                 'scan_status' => $document->scan_status instanceof \BackedEnum
                     ? $document->scan_status->value
                     : $document->scan_status,
