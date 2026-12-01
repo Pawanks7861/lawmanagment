@@ -2,10 +2,22 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "dev": "npm run frontend:dev",
-        "build": "npm run frontend:build",
-        "frontend:dev": "npm --prefix resources/frontend run dev",
-        "frontend:build": "npm --prefix resources/frontend run build",
-        "frontend:start": "npm --prefix resources/frontend run start"
+        "dev": "vite",
+        "build": "vite build"
+    },
+    "dependencies": {
+        "@inertiajs/vue3": "^2.0.0",
+        "unplugin-auto-import": "^21.1.0",
+        "vue": "^3.5.0",
+        "ziggy-js": "^2.7.0"
+    },
+    "devDependencies": {
+        "@tailwindcss/forms": "^0.5.3",
+        "@tailwindcss/vite": "^4.0.0",
+        "@vitejs/plugin-vue": "^5.2.0",
+        "axios": "^1.11.0",
+        "laravel-vite-plugin": "^1.2.0",
+        "tailwindcss": "^4.0.0",
+        "vite": "^6.0.0"
     }
 }

@@ -1,0 +1,39 @@
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
+import vue from '@vitejs/plugin-vue';
+import tailwindcss from '@tailwindcss/vite';
+import AutoImport from 'unplugin-auto-import/vite';
+import path from 'path';
+
+export default defineConfig({
+    plugins: [
+        laravel({
+            input: ['resources/css/app.css', 'resources/js/app.js'],
+            refresh: true,
+        }),
+        vue({
+            template: {
+                transformAssetUrls: {
+                    base: null,
+                    includeAbsolute: false,
+                },
+            },
+        }),
+        AutoImport({
+            imports: [
+                {
+                    'ziggy-js': [['route', 'route']],
+                },
+            ],
+            vueTemplate: true,
+            dts: false,
+        }),
+        tailwindcss(),
+    ],
+    resolve: {
+        alias: {
+            '@': path.resolve('resources/js'),
+            'ziggy-js': path.resolve('node_modules/ziggy-js'),
+        },
+    },
+});

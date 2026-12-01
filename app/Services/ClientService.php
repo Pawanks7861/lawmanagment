@@ -84,6 +84,13 @@ class ClientService
         return Client::create($data);
     }
 
+    public function update(Client $client, array $data): Client
+    {
+        $client->update($data);
+
+        return $client->fresh();
+    }
+
     protected function normalizePhone(string $phone): string
     {
         return preg_replace('/\D+/', '', $phone) ?? '';

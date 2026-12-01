@@ -1,23 +1,13 @@
-# Why live shows the wrong UI or Node crashes
+# Live full UI (Inertia + Vue 3)
 
-## Wrong screens on the main domain
+`https://priya.buildify360.com` serves the full Advocate Suite UI from Laravel Inertia.
 
-`https://priya.buildify360.com` is Laravel only. The product UI is Next.js under `resources/frontend/`.
+Build assets from the **repo root**:
 
-Use Option B: Next on `app.` + Laravel `FRONTEND_URL` pointing at it. See `docs/CPANEL_OPTION_B.md`.
-
-## Node crash: missing prerender-manifest.json
-
-```
-ENOENT: .../resources/frontend/.next/prerender-manifest.json
+```bash
+npm ci && npm run build
 ```
 
-Means **`npm run build` was not run** (or `.next` was deleted) on the server after deploy. Git never contains `.next`.
+Deploy `public/build` with PHP. There is no Next.js / `resources/frontend` app and no separate Node process for the UI.
 
-Fix: see **`docs/LIVE_DEPLOY_CHECKLIST.md`** §3.
-
-## Dual-hat login landing
-
-Chamber Owner + Platform Admin should land on **`/dashboard`**, not `/platform`.
-
-Requires deployed API (`has_chamber_workspace` on `/api/v1/auth/me`) **and** a rebuilt Next app (`b331cb9`+).
+See `docs/CPANEL_OPTION_B.md` and `docs/LIVE_DEPLOY_CHECKLIST.md`.

@@ -1,38 +1,31 @@
-# cPanel Option B — Laravel + Next (developed UI)
+# cPanel Option B — Inertia + Vue 3 (single URL)
 
-Your developed frontend is Next.js in `resources/frontend/`. On cPanel that means:
+The product UI is **Laravel Inertia Vue 3**. Next.js is not part of this project anymore.
 
 | Host | What runs |
 |------|-----------|
-| `priya.buildify360.com` | PHP / Laravel (`public/`) |
-| `app.priya.buildify360.com` | Node → `resources/frontend/` + `server.js` |
+| `priya.buildify360.com` | PHP / Laravel (`public/`) + Vite-built assets in `public/build` |
 
-## Laravel `.env` (main domain)
+## Laravel `.env`
 
 ```env
 APP_URL=https://priya.buildify360.com
-FRONTEND_URL=https://app.priya.buildify360.com
-SESSION_DOMAIN=.priya.buildify360.com
-SANCTUM_STATEFUL_DOMAINS=app.priya.buildify360.com,priya.buildify360.com
+FRONTEND_URL=https://priya.buildify360.com
+SESSION_DOMAIN=priya.buildify360.com
+SANCTUM_STATEFUL_DOMAINS=priya.buildify360.com
+SESSION_SECURE_COOKIE=true
 ```
 
-## Node app (app subdomain)
-
-- Application root: `resources/frontend`
-- Startup file: `server.js`
-- Env: `NEXT_PUBLIC_API_URL=https://priya.buildify360.com`
-- Build: `npm ci && npm run build` (**required after every git deploy** — `.next` is not in git)
-- Restart the Node app
-- Confirm: `test -f resources/frontend/.next/prerender-manifest.json`
-
-If Node logs `ENOENT ... prerender-manifest.json`, the build step was skipped.
-
-## Clear caches
+## Deploy
 
 ```bash
-php artisan config:clear
+cd ~/priyalaw
+git pull origin main
+composer install --no-dev --optimize-autoloader --no-interaction
+# Build assets where Node is available (local CI or cPanel Node once):
+npm ci && npm run build
+php artisan migrate --force
 php artisan optimize:clear
 ```
 
-Full host-specific steps: **`docs/LIVE_DEPLOY_CHECKLIST.md`**.  
-Also: `docs/LIVE_FULL_UI.md`, `docs/deploy/cpanel/README.md`.
+Document root → `public/`.

@@ -47,6 +47,6 @@ SEED_DEMO=false
 7. `php artisan optimize:clear` (or `config:cache` + `route:cache` + `view:cache`)
 8. Cron: `* * * * * php /path/to/artisan schedule:run`
 
-## Note on `resources/frontend/`
+## UI stack
 
-Developed Next.js product UI. Deploy with Node on the `app.` subdomain (Option B). See `docs/CPANEL_OPTION_B.md`.
+Inertia + Vue 3 via Vite (`resources/js`). Next.js has been removed. See `docs/CPANEL_OPTION_B.md`.

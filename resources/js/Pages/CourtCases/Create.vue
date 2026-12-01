@@ -1,0 +1,29 @@
+﻿<script setup>
+import AppLayout from '@/Layouts/AppLayout.vue';
+import FormPage from '@/Components/FormPage.vue';
+import { Head, Link, useForm } from '@inertiajs/vue3';
+const props = defineProps({ matters: { type: Array, default: () => [] }, courts: { type: Array, default: () => [] } });
+const form = useForm({ matter_id: props.matters[0]?.id || '', court_id: '', case_number: '', cnr_number: '', title: '', case_type: '', status: 'active', filing_date: '' });
+const submit = () => form.post(route('matters.court-cases.store'));
+</script>
+<template>
+  <AppLayout>
+    <Head title="New court case" />
+    <FormPage title="New court case" subtitle="Link a case number to a matter">
+      <form class="space-y-4" @submit.prevent="submit">
+        <div class="space-y-1"><label class="text-sm font-medium">Case number</label><input v-model="form.case_number" required class="w-full rounded-lg border border-border px-3 py-2 text-sm" /><p v-if="form.errors.case_number" class="text-xs text-red-600">{{ form.errors.case_number }}</p></div>
+        <div class="space-y-1"><label class="text-sm font-medium">Title</label><input v-model="form.title" class="w-full rounded-lg border border-border px-3 py-2 text-sm" /></div>
+        <div class="space-y-1"><label class="text-sm font-medium">Matter</label><select v-model="form.matter_id" class="w-full rounded-lg border border-border px-3 py-2 text-sm"><option value="">None</option><option v-for="m in matters" :key="m.id" :value="m.id">{{ m.title }}</option></select></div>
+        <div class="space-y-1"><label class="text-sm font-medium">Court</label><select v-model="form.court_id" class="w-full rounded-lg border border-border px-3 py-2 text-sm"><option value="">None</option><option v-for="c in courts" :key="c.id" :value="c.id">{{ c.name }}</option></select></div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="space-y-1"><label class="text-sm font-medium">CNR</label><input v-model="form.cnr_number" class="w-full rounded-lg border border-border px-3 py-2 text-sm" /></div>
+          <div class="space-y-1"><label class="text-sm font-medium">Filing date</label><input v-model="form.filing_date" type="date" class="w-full rounded-lg border border-border px-3 py-2 text-sm" /></div>
+        </div>
+        <div class="flex gap-3">
+          <button type="submit" class="rounded-lg bg-antique-gold px-4 py-2 text-sm font-semibold text-white" :disabled="form.processing">Save court case</button>
+          <Link href="/matters/court-cases" class="rounded-lg border border-border px-4 py-2 text-sm">Cancel</Link>
+        </div>
+      </form>
+    </FormPage>
+  </AppLayout>
+</template>

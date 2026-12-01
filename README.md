@@ -1,62 +1,42 @@
 # Advocate Suite
 
-**Only UI:** Next.js in `resources/frontend/`  
-**Backend:** Laravel API + Sanctum (`APP_URL`)
+**Product UI:** Laravel **Inertia + Vue 3** (single URL)  
+**API:** `/api/v1` (Sanctum) — still available for integrations
 
-Laravel no longer serves an Inertia/Vue UI. Visiting `APP_URL` redirects to `FRONTEND_URL`.
-
-## Project layout
-
-```
-app/  bootstrap/  config/  database/  docs/  lang/
-public/  resources/  routes/  storage/  tests/
-```
-
-| Path | Role |
-|------|------|
-| `resources/frontend/` | **Product UI** (Next.js) |
-| `routes/api.php` | JSON API |
-| `routes/web.php` | Redirects browser traffic to Next |
-
-## Environment
-
-```env
-APP_URL=http://localhost:8000
-FRONTEND_URL=http://localhost:3000
-```
-
-`resources/frontend/.env.local`:
-
-```env
-NEXT_PUBLIC_API_URL=http://localhost:8000
-```
-
-Use the same hostname (`localhost` or `127.0.0.1`) for both — mixing them causes CSRF errors.
+Next.js has been removed. All chamber, platform, and portal modules ship as Inertia Vue pages under `resources/js/Pages`.
 
 ## Run locally
 
 ```powershell
-# Terminal 1 — API
-php artisan serve --host=localhost --port=8000
-
-# Terminal 2 — UI
-cd resources/frontend
 npm install
-npm run dev
+npm run build
+# or: npm run dev  (Vite)
+
+php artisan serve --host=localhost --port=8000
 ```
 
-Or from repo root: `npm run frontend:dev`
-
-| Service | URL |
-|---------|-----|
-| **UI (login here)** | http://localhost:3000/login |
-| Laravel API | http://localhost:8000 |
+Open **http://localhost:8000/login**
 
 | Email | Password |
 |-------|----------|
 | `admin@advocatesuite.local` | `Password@123` |
 
-## Live
+Dual-hat Chamber Owner + Platform Admin lands on **`/dashboard`**. Platform console: **`/platform`**.
 
-Laravel on the main domain; Next on `app.` (Node root = `resources/frontend`, startup = `server.js`).  
-See `docs/CPANEL_OPTION_B.md`.
+## Live (cPanel)
+
+1. Document root → `public/`
+2. `composer install --no-dev -o`
+3. `npm ci && npm run build` (on a machine with Node, then deploy `public/build`, **or** build on server)
+4. `.env`: `FRONTEND_URL` = `APP_URL` (same domain)
+5. `php artisan migrate --force` + `php artisan optimize:clear`
+
+No Node.js long-running app / `app.` subdomain required for the UI.
+
+## Landing rules
+
+| User | Destination |
+|------|-------------|
+| Chamber owner / staff (incl. dual-hat) | `/dashboard` |
+| Platform-only admin | `/platform` |
+| Client | `/portal/dashboard` |
