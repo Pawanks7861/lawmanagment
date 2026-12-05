@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import FormPage from '@/Components/FormPage.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
@@ -21,7 +21,7 @@ const submit = () => form.post(route('fees.payments.store'));
           <div class="space-y-1"><label class="text-sm font-medium">Reference</label><input v-model="form.reference" class="w-full rounded-lg border border-border px-3 py-2 text-sm" /></div>
         </div>
         <div class="space-y-1"><label class="text-sm font-medium">Notes</label><textarea v-model="form.notes" rows="2" class="w-full rounded-lg border border-border px-3 py-2 text-sm" /></div>
-        <div class="flex gap-3">
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:gap-3">
           <button type="submit" class="rounded-lg bg-antique-gold px-4 py-2 text-sm font-semibold text-white" :disabled="form.processing">Save payment</button>
           <Link href="/fees/payments" class="rounded-lg border border-border px-4 py-2 text-sm">Cancel</Link>
         </div>

@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import FormPage from '@/Components/FormPage.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
@@ -55,7 +55,7 @@ const submit = () => form.put(route('matters.update', props.matter.id));
                         <select v-model="form.assigned_advocate_id" class="w-full rounded-lg border border-border px-3 py-2 text-sm">
                             <option value="">Unassigned</option>
                             <option v-for="a in advocates" :key="a.id" :value="a.id">
-                                {{ a.name }}{{ a.designation ? ` · ${a.designation}` : '' }}
+                                {{ a.name }}{{ a.designation ? ` � ${a.designation}` : '' }}
                             </option>
                         </select>
                     </div>
@@ -107,7 +107,7 @@ const submit = () => form.put(route('matters.update', props.matter.id));
                     <label class="text-sm font-medium">Description</label>
                     <textarea v-model="form.description" rows="3" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
                 </div>
-                <div class="flex gap-3">
+                <div class="flex flex-col-reverse gap-2 sm:flex-row sm:gap-3">
                     <button type="submit" class="rounded-lg bg-antique-gold px-4 py-2 text-sm font-semibold text-white" :disabled="form.processing">
                         Save changes
                     </button>

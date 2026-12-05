@@ -22,8 +22,85 @@
     --color-warm-secondary: #efe8df;
 }
 
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
     @apply bg-page-bg text-body antialiased;
+    overflow-x: hidden;
+}
+
+/* Comfortable tap targets on small screens */
+@media (max-width: 1023px) {
+    button,
+    a,
+    input,
+    select,
+    textarea {
+        touch-action: manipulation;
+    }
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+@media (max-width: 639px) {
+    input,
+    select,
+    textarea {
+        font-size: 16px; /* avoid iOS zoom on focus */
+    }
+}
+
+/* Mobile drawer shell — avoid Tailwind transform utility conflicts */
+.shell-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 50;
+    display: flex;
+    width: min(18rem, 88vw);
+    flex-direction: column;
+    transform: translate3d(-105%, 0, 0);
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+}
+
+.shell-sidebar.is-open {
+    transform: translate3d(0, 0, 0);
+}
+
+.shell-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgb(0 0 0 / 0.45);
+}
+
+.shell-main {
+    min-width: 0;
+}
+
+@media (min-width: 1024px) {
+    .shell-sidebar {
+        width: 16rem;
+        transform: translate3d(0, 0, 0);
+    }
+
+    .shell-backdrop {
+        display: none !important;
+    }
+
+    .shell-main {
+        padding-left: 16rem;
+    }
+
+    .shell-mobile-only {
+        display: none !important;
+    }
 }
 
 /* Dark sidebar — thin translucent thumb (matches former Next.js UI) */

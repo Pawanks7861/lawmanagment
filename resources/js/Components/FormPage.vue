@@ -6,12 +6,12 @@ defineProps({
 </script>
 
 <template>
-    <div class="mx-auto max-w-2xl space-y-4">
+    <div class="mx-auto w-full max-w-2xl space-y-4">
         <div>
-            <h1 class="font-serif text-2xl font-semibold text-heading">{{ title }}</h1>
+            <h1 class="font-serif text-xl font-semibold text-heading sm:text-2xl">{{ title }}</h1>
             <p v-if="subtitle" class="mt-1 text-sm text-muted">{{ subtitle }}</p>
         </div>
-        <div class="rounded-xl border border-border bg-card p-5 shadow-sm">
+        <div class="rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5">
             <slot />
         </div>
     </div>

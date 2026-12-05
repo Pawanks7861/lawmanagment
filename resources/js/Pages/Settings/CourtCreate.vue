@@ -49,7 +49,7 @@ const submit = () => form.post(route('settings.courts.store'));
                     <input v-model="form.is_active" type="checkbox" class="rounded border-border" />
                     Active
                 </label>
-                <div class="flex gap-3">
+                <div class="flex flex-col-reverse gap-2 sm:flex-row sm:gap-3">
                     <button
                         type="submit"
                         class="rounded-lg bg-antique-gold px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"

@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import FormPage from '@/Components/FormPage.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
@@ -53,7 +53,7 @@ const submit = () => form.put(route('tasks.update', props.task.id));
                         <option value="">Unassigned</option>
                         <option v-for="member in members" :key="member.id" :value="member.id">
                             {{ member.name
-                            }}{{ member.designation ? ` · ${member.designation}` : '' }}
+                            }}{{ member.designation ? ` � ${member.designation}` : '' }}
                         </option>
                     </select>
                 </div>
@@ -102,7 +102,7 @@ const submit = () => form.put(route('tasks.update', props.task.id));
                     />
                 </div>
 
-                <div class="flex gap-3">
+                <div class="flex flex-col-reverse gap-2 sm:flex-row sm:gap-3">
                     <button
                         type="submit"
                         class="rounded-lg bg-antique-gold px-4 py-2 text-sm font-semibold text-white"

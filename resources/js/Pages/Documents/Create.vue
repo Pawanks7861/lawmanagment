@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import AppLayout from '@/Layouts/AppLayout.vue';
 import FormPage from '@/Components/FormPage.vue';
 import { Head, Link, useForm } from '@inertiajs/vue3';
@@ -111,7 +111,7 @@ const submit = () => form.post(route('documents.store'), { forceFormData: true }
                 </div>
                 <div>
                   <p class="text-sm font-semibold text-heading break-all">{{ fileName }}</p>
-                  <p class="mt-1 text-sm text-muted">{{ fileSizeLabel }} · Ready to upload</p>
+                  <p class="mt-1 text-sm text-muted">{{ fileSizeLabel }} � Ready to upload</p>
                 </div>
                 <div class="flex flex-wrap items-center justify-center gap-2">
                   <button
@@ -149,7 +149,7 @@ const submit = () => form.post(route('documents.store'), { forceFormData: true }
           <p v-if="form.errors.file" class="text-xs text-red-600">{{ form.errors.file }}</p>
         </div>
         <div class="space-y-1"><label class="text-sm font-medium">Description</label><textarea v-model="form.description" rows="2" class="w-full rounded-lg border border-border px-3 py-2 text-sm" /></div>
-        <div class="flex gap-3">
+        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:gap-3">
           <button type="submit" class="rounded-lg bg-antique-gold px-4 py-2 text-sm font-semibold text-white" :disabled="form.processing">Upload</button>
           <Link href="/documents" class="rounded-lg border border-border px-4 py-2 text-sm">Cancel</Link>
         </div>

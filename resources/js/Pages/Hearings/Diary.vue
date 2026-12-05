@@ -29,12 +29,12 @@ const onDateChange = (event) => {
 <template>
     <AppLayout>
         <Head title="Court diary" />
-        <div class="mb-4 flex items-end gap-3">
-            <div class="space-y-1">
+        <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div class="w-full space-y-1 sm:w-auto">
                 <label class="text-sm font-medium text-heading">Diary date</label>
                 <input
                     type="date"
-                    class="rounded-lg border border-border px-3 py-2 text-sm"
+                    class="w-full rounded-lg border border-border px-3 py-2.5 text-sm sm:w-auto"
                     :value="date"
                     @change="onDateChange"
                 />

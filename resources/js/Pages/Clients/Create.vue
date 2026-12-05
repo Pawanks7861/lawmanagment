@@ -124,7 +124,7 @@ const submit = () => form.post(route('clients.store'));
                     <label class="text-sm font-medium">Notes</label>
                     <textarea v-model="form.notes" rows="3" class="w-full rounded-lg border border-border px-3 py-2 text-sm" />
                 </div>
-                <div class="flex gap-3">
+                <div class="flex flex-col-reverse gap-2 sm:flex-row sm:gap-3">
                     <button
                         type="submit"
                         class="rounded-lg bg-antique-gold px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"

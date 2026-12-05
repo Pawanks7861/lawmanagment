@@ -98,7 +98,7 @@ function formatWhen(iso) {
         <Head title="Dashboard" />
         <div class="space-y-5">
             <div>
-                <h1 class="font-serif text-3xl font-semibold text-heading">
+                <h1 class="font-serif text-2xl font-semibold text-heading sm:text-3xl">
                     Good day, {{ greetingName }}
                 </h1>
                 <p class="mt-1 text-sm text-muted">
@@ -106,22 +106,22 @@ function formatWhen(iso) {
                 </p>
             </div>
 
-            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
                 <Link
                     v-for="stat in stats"
                     :key="stat.key"
                     :href="stat.href"
-                    class="rounded-xl border border-border bg-card p-5 shadow-sm transition hover:border-antique-gold/40"
+                    class="rounded-xl border border-border bg-card p-4 shadow-sm transition hover:border-antique-gold/40 sm:p-5"
                 >
                     <div class="flex items-start justify-between gap-2">
                         <p class="text-sm text-muted">{{ stat.label }}</p>
                         <span
-                            class="flex h-8 w-8 items-center justify-center rounded-lg bg-page-bg text-sm"
+                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-page-bg text-sm"
                         >
                             {{ stat.icon }}
                         </span>
                     </div>
-                    <p class="mt-3 text-2xl font-semibold tabular-nums text-heading">
+                    <p class="mt-3 text-xl font-semibold tabular-nums text-heading sm:text-2xl">
                         {{ typeof stat.value === 'number' ? stat.value.toLocaleString('en-IN') : stat.value }}
                     </p>
                     <p v-if="stat.change" class="mt-2 text-xs text-muted">{{ stat.change }}</p>
@@ -179,12 +179,12 @@ function formatWhen(iso) {
 
                 <div class="rounded-xl border border-border bg-card p-4 shadow-sm xl:col-span-3">
                     <h2 class="font-serif text-base text-heading">Quick actions</h2>
-                    <div class="mt-3 grid grid-cols-2 gap-2">
+                    <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-2">
                         <Link
                             v-for="action in quickActions"
                             :key="action.href + action.label"
                             :href="action.href"
-                            class="rounded-lg border border-border bg-page-bg/60 px-2 py-3 text-center text-xs font-medium text-heading transition hover:border-antique-gold/40 hover:bg-page-bg"
+                            class="rounded-lg border border-border bg-page-bg/60 px-2 py-3 text-center text-[11px] font-medium leading-snug text-heading transition hover:border-antique-gold/40 hover:bg-page-bg sm:text-xs"
                         >
                             {{ action.label }}
                         </Link>

@@ -85,7 +85,7 @@ const save = () => form.put(route('documents.generated.update', props.document.i
                         <option value="archived">Archived</option>
                     </select>
                 </div>
-                <div class="flex gap-3">
+                <div class="flex flex-col-reverse gap-2 sm:flex-row sm:gap-3">
                     <button
                         type="submit"
                         class="rounded-lg bg-antique-gold px-4 py-2 text-sm font-semibold text-white"

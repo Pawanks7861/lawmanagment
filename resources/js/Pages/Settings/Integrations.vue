@@ -75,7 +75,7 @@ function statusClass(status) {
         <Head title="Court Integrations" />
         <div class="space-y-6">
             <div>
-                <h1 class="font-serif text-2xl font-semibold text-heading">Court Integrations</h1>
+                <h1 class="font-serif text-xl font-semibold text-heading sm:text-2xl">Court Integrations</h1>
                 <p class="mt-1 text-sm text-muted">
                     Configure authorized court-data providers. Manual and file import remain available without live APIs.
                     Mock data is test-only.

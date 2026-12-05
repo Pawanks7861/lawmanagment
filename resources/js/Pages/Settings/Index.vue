@@ -40,14 +40,14 @@ const saveProfile = () => profileForm.put(route('settings.profile.update'));
         <Head title="Settings" />
         <div class="mx-auto max-w-2xl space-y-6">
             <div>
-                <h1 class="font-serif text-2xl font-semibold text-heading">Settings</h1>
+                <h1 class="font-serif text-xl font-semibold text-heading sm:text-2xl">Settings</h1>
                 <p class="mt-1 text-sm text-muted">Chamber and account overview</p>
                 <p v-if="flash" class="mt-2 text-sm text-antique-gold">{{ flash }}</p>
             </div>
 
             <form
                 v-if="chamber && canManageChamber"
-                class="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm"
+                class="space-y-4 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5"
                 @submit.prevent="saveChamber"
             >
                 <div>
@@ -119,7 +119,7 @@ const saveProfile = () => profileForm.put(route('settings.profile.update'));
                 <p class="text-xs text-muted">Only chamber owners can edit chamber details.</p>
             </div>
 
-            <form class="space-y-4 rounded-xl border border-border bg-card p-5 shadow-sm" @submit.prevent="saveProfile">
+            <form class="space-y-4 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5" @submit.prevent="saveProfile">
                 <div>
                     <h2 class="text-sm font-semibold text-heading">Your profile</h2>
                     <p class="mt-1 text-xs text-muted">Update your name, email, phone, and designation.</p>
